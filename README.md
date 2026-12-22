@@ -1,50 +1,52 @@
 # Vacancy-Progress
 
-A learning-first, local-first Qt application for tracking job applications and the companies behind them.
+A production-minded, local-first Qt application for managing applications, vacancies, companies, meetings, and recruitment knowledge.
 
-The product is also a structured learning project: the owner implements the work, while the AI acts as a technical mentor, reviewer, and guide toward Senior-level C++/Qt engineering skills.
-
-## Product goals
-
-- Import a vacancy from a reference URL and prefill company, position, description, and source references when the source makes that information available.
-- Maintain one reusable company profile connected to all vacancies and applications for that company.
-- Keep a dedicated overall application pipeline, separate from the company and vacancy catalogues.
-- Capture meeting commentary, organize it into structured company/vacancy information, preserve special notes and uncertainty, and show unanswered questions during a meeting.
-- Run on Windows, Android, and iOS with a UI that is independent of domain and persistence logic.
-- Keep application orchestration, domain rules, persistence rules, and database transactions in separate layers.
+The owner writes all application code. The AI acts as technical lead, mentor, and reviewer.
 
 ## Start here
 
-1. Read [AGENTS.md](AGENTS.md) for the project-specific coaching and engineering rules.
-2. Read [Product requirements](docs/product/PRODUCT_REQUIREMENTS.md).
-3. Read [Architecture](docs/architecture/ARCHITECTURE.md) and [Domain model](docs/architecture/DOMAIN_MODEL.md).
-4. Start with [Milestone 1](docs/learning/MILESTONES.md); do not begin implementation before completing the first design assignment.
-5. Use [Learning path](docs/learning/LEARNING_PATH.md) as the study sequence.
+1. [QtMentoring.md](QtMentoring.md) — primary mentoring, architecture, portability, Qt, database, and quality instructions.
+2. [AGENTS.md](AGENTS.md) — short entry-point rules.
+3. [Product requirements](docs/product/PRODUCT_REQUIREMENTS.md).
+4. [Architecture](docs/architecture/ARCHITECTURE.md) and [domain model](docs/architecture/DOMAIN_MODEL.md).
+5. Complete the first assignment in [Milestones](docs/learning/MILESTONES.md).
 
-## Proposed technical direction
+## Technology direction
 
-- C++20 and Qt 6.
-- Qt Quick/QML for the cross-platform interface.
-- CMake for builds.
-- SQLite for local persistence, accessed through a persistence adapter.
-- Automated tests at domain, application, infrastructure, and UI boundaries.
+- **C++26** required language mode, with a portable feature subset across supported compilers.
+- **Qt 6.12 LTS** initial Qt baseline.
+- **Qt Quick/QML** with an application-owned design system for Windows, Android, and iOS.
+- **CMake** for reproducible multi-toolchain builds.
+- **SQLite** for local persistence behind infrastructure contracts.
+- **GCC, Clang, and MSVC** coverage for the portable core; full Qt builds use Qt-supported platform toolchains.
 
-These are initial project decisions/proposals, not proof that every target platform has already been built or tested. Exact Qt, compiler, CMake, Android SDK/NDK, and Xcode versions must be recorded when implementation starts.
+C++26 support differs across compilers and target SDKs. The project must test its declared matrix and must not silently downgrade to C++23. See QtMentoring.md.
 
-## Documentation map
+## Product goals
+
+- Import a vacancy reference and prefill available company, position, description, and source data.
+- Maintain a canonical company profile shared by that company's vacancies.
+- Track applications in a dedicated global pipeline.
+- Capture meeting commentary, organize reviewable structured facts, and surface unanswered questions live.
+- Keep UI, application logic, domain rules, and database rules independent.
+- Deliver a polished, accessible experience on Windows, Android, and iOS.
+
+## Documentation
 
 | Document | Purpose |
 |---|---|
-| [Product requirements](docs/product/PRODUCT_REQUIREMENTS.md) | Scope, user workflows, functional and non-functional requirements |
-| [Architecture](docs/architecture/ARCHITECTURE.md) | Layers, dependency rules, runtime flows |
-| [Domain model](docs/architecture/DOMAIN_MODEL.md) | Entities, relationships, lifecycle, provenance |
-| [Learning path](docs/learning/LEARNING_PATH.md) | Skills and Senior-level competency mapping |
-| [Milestones](docs/learning/MILESTONES.md) | Assignments, deliverables, exit criteria |
-| [Quality and testing](docs/engineering/QUALITY_AND_TESTING.md) | Testing, reliability, security, release expectations |
-| [Career requirements](docs/research/CAREER_REQUIREMENTS.md) | Dated sample of Senior Qt role requirements |
+| [QtMentoring.md](QtMentoring.md) | Primary team-lead mentoring instructions and engineering standards |
+| [Product requirements](docs/product/PRODUCT_REQUIREMENTS.md) | Scope and user workflows |
+| [Architecture](docs/architecture/ARCHITECTURE.md) | Layers, dependencies, runtime flow |
+| [Domain model](docs/architecture/DOMAIN_MODEL.md) | Entities, relationships, provenance |
+| [Learning path](docs/learning/LEARNING_PATH.md) | Skills and Senior-level evidence |
+| [Milestones](docs/learning/MILESTONES.md) | Assignments and exit criteria |
+| [Quality and testing](docs/engineering/QUALITY_AND_TESTING.md) | Test strategy and quality gates |
+| [Career research](docs/research/CAREER_REQUIREMENTS.md) | Senior Qt competency sample |
 | [Technical references](docs/references/TECHNICAL_REFERENCES.md) | Primary-source documentation |
-| [ADR index](docs/decisions/) | Accepted technical decisions and rationale |
+| [ADRs](docs/decisions/) | Design decisions |
 
 ## Current status
 
-The repository currently establishes the product and learning specification. Implementation has not started. The first task is the system-design assignment in [Milestone 1](docs/learning/MILESTONES.md).
+Documentation and architecture direction are being established. No application implementation or platform support is claimed yet.

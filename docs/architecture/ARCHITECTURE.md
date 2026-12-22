@@ -1,104 +1,57 @@
 # Architecture
 
-## 1. Architectural intent
+## 1. Intent
 
-Use a dependency-inverted, layered architecture inspired by Clean Architecture and Hexagonal Architecture. Keep it pragmatic: boundaries are mandatory; a large framework of interfaces is not.
+Use pragmatic dependency inversion inspired by Hexagonal/Clean Architecture. Boundaries are mandatory; a large framework of interfaces is not.
 
-The architecture must support:
-- replacing QML presentation without rewriting domain rules;
-- replacing SQLite persistence without rewriting use cases;
-- testing domain behavior without Qt or a database;
-- adding vacancy-source adapters without changing existing parsers;
-- replacing an AI note processor without changing domain or application logic.
+Support replacing QML presentation and SQLite persistence, testing the portable C++26 core without Qt/database, adding vacancy sources without changing use cases, and adding OS capabilities without leaking native APIs.
 
-## 2. Logical layers
+## 2. Runtime flow
+
+~~~text
+User interaction
+  -> QML View / Qt Quick Controls
+  -> C++ Presentation Model (QObject / QAbstractItemModel)
+  -> Application Facade / Use Case
+       -> Domain model and policies
+       -> Application-owned ports
+            -> Infrastructure adapters
+                 -> SQLite / HTTP / OS APIs
+~~~
+
+Read flows may use query-specific read models. Write flows pass through application operations that validate requests and invoke domain behavior.
+
+## 3. Layers
 
 ### Presentation
-Technology: Qt Quick/QML and thin C++ presentation models.
+Qt Quick/QML and thin C++ presentation models. Owns navigation, layout, accessibility, transient interaction state, and application-facing calls.
 
-Responsibilities:
-- navigation, layout, forms, accessibility, and interaction state;
-- presenting application data;
-- validation feedback suitable for the user;
-- invoking application-facing commands/queries;
-- adapting layouts for desktop and touch screens.
-
-Rules:
-- no SQL, schema knowledge, or transaction management;
-- no business policy hidden in QML JavaScript;
-- no direct construction of infrastructure implementations;
-- QML models are presentation models, not domain entities.
+Rules: no SQL/schema/transactions/business policy in QML; no direct infrastructure construction; QML models are not domain entities; prefer typed QML module registration and explicit properties/signals over implicit context injection.
 
 ### Application
-Responsibilities:
-- use cases and workflow orchestration;
-- input validation that belongs to an operation;
-- coordinating repositories and external ports;
-- mapping domain outcomes into application results;
-- defining atomic operation boundaries through persistence abstractions;
-- handling cancellation and asynchronous operation results.
+Owns use cases, DTOs, ports, and workflow orchestration. Coordinates domain behavior and infrastructure abstractions. Defines atomic operation requirements through persistence contracts. Does not know SQL schema, Qt SQL driver details, QML names, or provider SDKs.
 
-Candidate use cases:
-- ImportVacancyReference;
-- ReviewVacancyImport;
-- CreateCompany;
-- UpdateCompanyProfile;
-- CreateVacancy;
-- CreateApplication;
-- ChangeApplicationStage;
-- RecordMeeting;
-- ProcessMeetingCommentary;
-- ReviewExtractedFactProposals;
-- GetApplicationPipeline;
-- GetMeetingQuestionChecklist.
-
-Do not create one class per trivial getter/setter by default. Group queries and commands according to cohesion and testability.
+Do not create one class per trivial getter/setter. Group by cohesion and testability.
 
 ### Domain
-Responsibilities:
-- entities, value objects, invariants, and domain policies;
-- application lifecycle rules;
-- fact scope and provenance concepts;
-- meeting-question state rules;
-- rules for preserving historical facts and detecting conflicts.
-
-The domain must not depend on Qt UI, QSqlDatabase, SQL, SQLite, HTTP, or a vendor-specific AI SDK. Plain C++20 is preferred for the core.
+Portable ISO C++26 entities, value objects, invariants, and policies. No dependency on QObject, QML, QSqlDatabase, SQL, SQLite, HTTP, or AI SDKs.
 
 ### Infrastructure
-Responsibilities:
-- SQLite schema, migrations, SQL queries, repositories, and transaction implementation;
-- HTTP clients and website/API adapters;
-- HTML/JSON-LD parsing;
-- AI-provider adapters;
-- logging, backup, and platform-specific integration.
+Owns SQLite schema/migrations/SQL/repositories/transactions, HTTP and parsing, AI adapters, logging, backup, and platform capability adapters. It implements application-owned contracts and does not leak driver/native/provider types.
 
-Infrastructure implements interfaces owned by the application/domain boundary. It must not leak SQL rows or provider SDK objects into domain types.
+## 4. Dependency rule and composition root
 
-## 3. Dependency rule
+Presentation -> Application -> Domain. Infrastructure -> Application/Domain contracts.
 
-Dependencies point inward:
+One explicit composition root constructs concrete adapters and connects services to presentation models. Avoid service locators and global mutable singletons.
 
-`Presentation -> Application -> Domain`
+Suggested initial layout, to be challenged before implementation:
 
-`Infrastructure -> Application/Domain contracts`
-
-The composition root is the only place that knows concrete implementations and wires them together. The domain does not call outward into infrastructure.
-
-A practical initial target layout (to be validated by the owner in the first assignment):
-
-```text
+~~~text
 src/
-  app/                 # composition root, startup
+  app/
   domain/
-    company/
-    vacancy/
-    application/
-    meeting/
-    knowledge/
   application/
-    ports/
-    use_cases/
-    queries/
   infrastructure/
     persistence/sqlite/
     vacancy_sources/
@@ -108,88 +61,59 @@ src/
     models/
     qml/
 tests/
-  unit/
-  integration/
+  domain/
+  application/
+  infrastructure/
   ui/
-docs/
-```
+~~~
 
-This is a proposal, not a mandate to create every directory immediately. Begin with the smallest structure that makes the boundaries visible.
+## 5. Qt/QML integration
 
-## 4. UI integration
+Use QML for visual composition and C++ for application-facing behavior. Expose narrow presentation models and operation APIs.
 
-Use QML for visual composition and C++ for application-facing behavior. Expose narrow presentation models and operation interfaces to QML.
+- Use Qt model/view for meaningful dynamic collections.
+- Evaluate QAbstractListModel/QAbstractItemModel instead of copying datasets into JavaScript arrays.
+- Learn model notification contracts, roles, stable identity, and proxy models.
+- Prefer qt_add_qml_module, QML_ELEMENT, and typed properties/signals.
+- Keep presentation state distinct from persistent domain state.
+- Keep design tokens/components in the presentation layer.
+- QML is not a general-purpose application scripting layer.
 
-Use Qt's model/view integration for collections where it provides value. For dynamic lists backed by C++, evaluate QAbstractListModel/QAbstractItemModel rather than copying entire datasets into JavaScript arrays.
+## 6. Persistence and transactions
 
-Keep presentation state distinct from persistent domain state. A selected tab, expanded panel, or current filter should not become a database entity without a product reason.
+Start with SQLite behind a persistence adapter; Qt SQL is the first candidate.
 
-## 5. Persistence and transactions
+- Repositories map relational records to domain/application representations.
+- Migrations are versioned, deterministic, and never silently discard data.
+- Foreign-key enforcement is enabled and verified on every connection.
+- Constraints enforce invariants in addition to application checks.
+- Multi-record writes execute in infrastructure-controlled transactions.
+- Failed operations roll back and return actionable errors.
+- SQL errors are translated; driver errors do not become UI policy.
+- Backup/restore accounts for journal mode and required files.
 
-Start with SQLite through a persistence adapter, initially using Qt SQL unless the owner makes and documents a better-supported choice.
+QSqlDatabase connections are thread-affine. Never share a connection across threads. Do not enable WAL by reflex; measure concurrency, checkpoint, backup, and mobile file behavior first.
 
-- Repositories translate between relational records and domain objects.
-- Migrations are versioned, repeatable in tests, and never silently discard user data.
-- Foreign-key enforcement must be explicitly enabled and verified on every connection.
-- Unique constraints and indexes enforce important invariants in addition to application checks.
-- Multi-record operations execute inside a transaction controlled by the persistence boundary.
-- Failed operations roll back and return an actionable error.
-- SQL errors are translated into application-level errors; raw driver errors do not become UI policy.
-- Backup/restore must account for SQLite journal mode and all required database files.
+## 7. Asynchronous work
 
-Qt's QSqlDatabase connection is thread-affine. The connection must be used in the thread that created it (or moved according to Qt's documented rules). Do not share one QSqlDatabase connection across worker threads.
+Network retrieval, large parsing, and AI processing must not block the GUI thread. Choose Qt async APIs, worker objects moved to QThread, or Qt Concurrent according to the workload. Do not create threads for short local operations without measurement. Define cancellation, ownership, error propagation, and shutdown. Keep database connections thread-confined.
 
-Do not enable WAL by reflex. Evaluate its same-host requirement, single-writer behavior, checkpointing, backup implications, and target-platform behavior before recording it as a decision.
+## 8. OS capability adapters
 
-## 6. Asynchronous work
+Use Qt APIs first. For a required native capability, define a narrow application-facing port and implement it in a platform adapter. Examples: secure storage, share sheet, system file picker, notifications, deep links, background execution, and platform file locations.
 
-Network retrieval, parsing of large documents, and AI processing must not block the GUI thread.
+Keep native SDK types and Q_OS_* conditionals inside platform modules. Avoid a monolithic PlatformManager. Provide explicit unsupported/failure results and usable fallbacks.
 
-The owner must choose and document an approach appropriate to the operation:
-- Qt asynchronous APIs and signals;
-- worker objects moved to QThread;
-- Qt Concurrent for suitable independent work;
-- another approach supported by the selected Qt release.
+## 9. External adapters
 
-Do not create threads for ordinary short local queries without measurement. Define cancellation, lifetime, error propagation, and shutdown behavior for each asynchronous workflow.
+Vacancy source adapters normalize source identity, canonical URL, source-specific ID, fields, provenance, retrieval time, warnings, and errors. Parsing and retrieval are separate; unsupported sources allow manual entry.
 
-## 7. External adapters
+Meeting note processors return proposals with target scope, value, evidence, confidence/uncertainty, and conflicts. They do not receive repositories or write to the database.
 
-### Vacancy source adapter
-A source adapter accepts a reference and returns a normalized extraction result with:
-- source identity;
-- canonical URL and any source-specific identifier;
-- extracted fields;
-- field-level provenance;
-- retrieval timestamp;
-- warnings and errors.
+## 10. Error model
 
-Parsing and network retrieval are separate concerns. Unsupported sources must return a clear unsupported result and allow manual entry.
+Distinguish validation, not found, duplicate/ambiguous match, unsupported source, offline/timeout, partial extraction, persistence constraint, transaction, migration, external processor, and cancellation. Logs must be useful without leaking private notes.
 
-### Meeting note processor
-A provider-independent port accepts user-approved input and returns a set of proposals. A proposal identifies target scope (company, vacancy, person, meeting, question/answer, or special note), proposed value, evidence excerpt, confidence/uncertainty, and conflict information.
+## 11. Evolution
 
-The adapter must not receive a repository or write to the database. The application layer presents proposals for user review and applies approved changes through use cases.
-
-## 8. Error model
-
-Distinguish at least:
-- validation failure;
-- not found;
-- duplicate/ambiguous match;
-- unsupported source;
-- network timeout/offline;
-- partial extraction;
-- persistence constraint failure;
-- transaction failure;
-- migration failure;
-- external processor failure;
-- cancellation.
-
-Errors must be observable in logs without leaking private meeting content unnecessarily. User-facing messages should explain the next useful action.
-
-## 9. Architecture evolution
-
-Do not introduce synchronization, a backend, plugin systems, event sourcing, CQRS frameworks, or microservices in the initial version.
-
-Use ADRs for consequential decisions. Revisit architecture only when a requirement, measured constraint, or concrete implementation issue justifies it.
+Do not introduce synchronization, backend services, event sourcing, CQRS frameworks, microservices, or generic plugin systems without a concrete requirement and ADR.

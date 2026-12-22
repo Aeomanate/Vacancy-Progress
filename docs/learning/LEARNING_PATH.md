@@ -1,147 +1,82 @@
-# Learning path: C++ / Qt Senior engineering
+# Learning path: C++26 / Qt Senior engineering
 
-## 1. Objective
+## Objective
 
-Build a real cross-platform application while demonstrating the engineering skills expected of a Senior C++/Qt developer: sound modern C++, Qt 6/QML fluency, architecture, persistence, asynchronous programming, testing, performance work, platform delivery, and technical decision-making.
+Build a production-minded cross-platform Qt application while demonstrating modern C++26, Qt 6/QML, architecture, database engineering, asynchronous programming, testing, performance, portability, and technical ownership. A personal project alone does not prove Seniority; it must provide evidence of judgment, design ownership, review discipline, and delivery.
 
-This is a learning plan, not a promise that completing the app alone qualifies someone for a Senior role. Seniority also requires demonstrated ownership, judgment, communication, code review, and delivery experience.
+## Track A — C++26 and compiler portability
 
-## 2. Priority order
+Study value/reference semantics, RAII, ownership, move semantics, const-correctness, templates, concepts, ranges, error handling, exception safety, concurrency, standard-library evolution, feature-test macros, ABI, and compiler conformance.
 
-### Track A — Qt and QML fundamentals
-Study:
-- QObject, parent-child ownership, object lifetime, QObject trees;
-- signals/slots, queued connections, event loop;
-- Q_PROPERTY, NOTIFY, QML registration/context and type exposure;
-- QML bindings, components, states, layouts, controls;
-- Qt Quick model/view and C++ models;
-- QML/C++ boundary design and debugging tools.
+Exercise: build a portable domain library in C++26 mode under GCC, Clang, and MSVC. Keep implementation within the intersection of the declared supported feature set. Explain compiler differences.
 
-Project exercise: build a company list and detail screen using fake in-memory data. QML renders and edits; C++ presentation models expose state; no database yet.
+## Track B — Qt 6 and QML
 
-### Track B — Modern C++ and design
-Study:
-- value/reference semantics, const-correctness, move semantics;
-- RAII, smart pointers, ownership and lifetime;
-- error handling and exception safety;
-- templates and standard library facilities used by the project;
-- SOLID and dependency inversion;
-- interface design, composition, cohesion, testability;
-- concurrency fundamentals and data-race avoidance.
+Study QObject ownership/lifetime, signals/slots, queued connections, event loop, Q_PROPERTY/NOTIFY, QML registration/modules, property binding, model/view, QAbstractListModel, Qt Creator kits, AUTOMOC, deployment, and debugging.
 
-Project exercise: implement domain types and use cases in plain C++ where practical. Test them without a QML engine or database.
+Exercise: company list/detail prototype with C++ presentation model and fake in-memory data. No database. Use typed QML registration and correct model notifications.
 
-### Track C — Relational data and SQLite
-Study:
-- relational modeling, keys, normalization, constraints;
-- joins, indexes, query plans and pagination;
-- transactions, rollback, isolation and failure behavior;
-- SQLite foreign-key enforcement and journal modes;
-- versioned schema migrations;
-- Qt SQL connection lifecycle and thread affinity;
-- backup/restore and data integrity checks.
+## Track C — UI engineering
 
-Project exercise: persist companies and vacancies, then applications. Test constraints, migration from an older schema, and rollback after a multi-step failure.
+Study Qt Quick Controls, styling, reusable QML components, semantic tokens, responsive/adaptive layouts, accessibility, focus/keyboard, touch targets, localization, and UI tests.
 
-### Track D — Application architecture
-Study:
-- Clean Architecture / Hexagonal Architecture as dependency rules;
-- use cases, ports/adapters and repository boundaries;
-- command/query separation as a lightweight organization technique;
-- state machines for application stages;
-- transaction boundary design;
-- dependency injection/composition root;
-- architecture decision records.
+Exercise: implement a small design system and prove it adapts from desktop to phone without duplicating business logic.
 
-Project exercise: swap an in-memory repository for SQLite without changing domain tests or business rules.
+## Track D — Architecture
 
-### Track E — Network and data extraction
-Study:
-- HTTP semantics, redirects, status codes, timeouts and cancellation;
-- Qt Network asynchronous APIs;
-- HTML parsing and JSON-LD metadata;
-- source-specific adapter design;
-- validation, provenance and duplicate detection;
-- rate limits, terms of use, robots policies and privacy.
+Study dependency inversion, Hexagonal/Clean Architecture, use cases, ports/adapters, composition roots, DTO boundaries, state machines, transaction contracts, and ADRs. Learn when patterns are unnecessary.
 
-Project exercise: support one public vacancy source plus manual fallback. Add a fake HTTP adapter for deterministic tests.
+Exercise: replace in-memory ports with SQLite without changing domain rules/tests.
 
-### Track F — Meeting knowledge and AI integration
-Study:
-- schema-constrained output and validation;
-- extraction versus inference;
-- confidence, provenance and evidence;
-- conflict detection and human-in-the-loop review;
-- privacy and consent;
-- provider-independent ports and adapter tests.
+## Track E — SQLite
 
-Project exercise: begin with a deterministic fake note processor and manual proposal review. Add a real provider only after the workflow and safety rules are tested.
+Study keys, normalization, constraints, joins, indexes, query plans, transactions, rollback, isolation, migrations, foreign-key enforcement, journal modes, connection/thread affinity, backup/restore, and fault injection.
 
-### Track G — Cross-platform delivery
-Study:
-- Qt platform support matrix;
-- Qt Creator kits and CMake toolchains;
-- Android SDK/NDK/JDK/Gradle integration;
-- Xcode, signing, provisioning, and iOS packaging;
-- application lifecycle, permissions, file locations and keyboard behavior;
-- responsive layouts, touch targets, accessibility;
-- platform-specific testing and release packaging.
+Exercise: persist company/vacancy/application workflows; prove migration safety, atomicity, referential integrity, and measured query performance.
 
-Project exercise: build and run the same core workflows on Windows, Android, and iOS. A build-only check is not device validation.
+## Track F — Network and vacancy extraction
 
-### Track H — Senior-level quality and ownership
-Study:
-- unit, integration, contract, UI and end-to-end tests;
-- test doubles and deterministic asynchronous tests;
-- static analysis, sanitizers and compiler diagnostics;
-- profiling CPU, memory, startup, database queries and UI responsiveness;
-- logging and privacy-safe diagnostics;
-- CI matrices, release automation and versioning;
-- code review, ADRs, risk analysis and technical communication.
+Study HTTP semantics, redirects, timeouts, cancellation, Qt Network, JSON-LD, HTML parsing, source adapters, provenance, duplicate resolution, rate limits, and legal boundaries.
 
-Project exercise: produce a release candidate, profiling report, failure-mode review, and an architecture presentation.
+Exercise: one permitted public source plus manual fallback, with deterministic fixture tests.
 
-## 3. Pattern curriculum
+## Track G — Meetings and AI knowledge
 
-Use a pattern only when a requirement motivates it.
+Study structured extraction, schema validation, evidence/provenance, uncertainty, contradiction detection, human review, privacy, consent, and provider-independent interfaces.
 
-| Concept | Project use | Learning proof |
+Exercise: deterministic fake processor and proposal review first. Real providers are later adapters and never write directly to repositories.
+
+## Track H — Cross-platform engineering
+
+Study Qt platform matrices, CMake toolchains, Android SDK/NDK/JDK/Gradle, Xcode/signing/provisioning, app lifecycle, permissions, storage, system integrations, accessibility, and device validation.
+
+Exercise: Windows, Android, and iOS builds/runs with exact toolchain matrix and platform-specific evidence.
+
+## Track I — Senior quality and ownership
+
+Study testing strategy, static analysis, sanitizers, profiling, performance budgets, CI matrices, reproducible releases, diagnostics/privacy, backup/recovery, security review, code review, risk analysis, and technical communication.
+
+Exercise: release candidate, profiling report, failure-mode analysis, ADR set, and architecture presentation.
+
+## Pattern curriculum
+
+| Pattern | Project reason | Proof |
 |---|---|---|
-| Repository | Company/vacancy/application persistence | Swap SQLite and in-memory implementations |
-| Adapter | Vacancy sites and AI providers | Add a new source without changing use cases |
-| Strategy | Source-specific parsing | Select parser by source capability |
-| Dependency injection | Composition root | Replace infrastructure in tests |
-| State machine | Application lifecycle | Reject invalid transitions |
-| Unit of Work / transaction boundary | Atomic multi-record persistence | Demonstrate rollback |
-| Observer / signals | Presentation refresh | Explain direct vs queued delivery and lifetime |
-| MVVM | QML presentation | Keep view state separate from domain |
-| Command/query separation | Application use cases | Keep writes and read models clear without framework overhead |
+| Repository | Persistence boundary | In-memory and SQLite adapters share contract |
+| Adapter | Website/provider/OS integration | Add adapter without changing use cases |
+| Strategy | Genuinely different source parsers | New parser does not change existing ones |
+| State machine | Constrained application lifecycle | Invalid transitions rejected |
+| Unit of Work/transaction port | Atomic multi-record writes | Failure injection proves rollback |
+| MVVM/presentation model | QML observable state | UI changes without domain changes |
+| Dependency injection | Composition/testing | Tests swap infrastructure |
+| Query/read model | Complex pipeline screen | Read optimization does not corrupt writes |
 
-Also learn when not to use these patterns. A single SQLite implementation does not automatically justify a generic persistence framework; one UI does not require a plugin architecture.
+Do not add patterns for their names.
 
-## 4. Suggested study method
+## Study method
 
-For each topic:
-1. Read the official reference listed in `docs/references/TECHNICAL_REFERENCES.md`.
-2. Build a small isolated experiment.
-3. Explain the concept in your own words.
-4. Apply it to one project requirement.
-5. Add tests that prove the behavior.
-6. Record a short ADR if the choice has long-term consequences.
-7. Ask for review and revise the design before moving on.
+Read primary docs, build an isolated experiment, explain the concept in your own words, apply it to one requirement, add tests, record ADR for consequential decisions, and request review. Match references to actual Qt/compiler versions.
 
-Prefer primary Qt, SQLite, CMake, and C++ references over tutorial snippets. Check that documentation matches the Qt version selected by the project.
+## Competency evidence
 
-## 5. Competency evidence
-
-By the end, the repository should contain evidence that you can:
-- explain Qt object ownership and thread affinity;
-- design and expose C++ models to QML;
-- isolate domain logic from UI and infrastructure;
-- design relational schemas and safe migrations;
-- define and test transaction boundaries;
-- implement cancellable asynchronous work;
-- build and validate all target platforms;
-- profile and fix a measured bottleneck;
-- review a design and communicate trade-offs;
-- maintain a reliable release and recovery process.
+Demonstrate portable C++26 core across compilers; clear Qt/QML/C++ ownership and flow; testable application/domain boundaries; safe schema/migrations/transactions/recovery; cancellable async operations; responsive accessible UI; real Windows/Android/iOS delivery; measured performance improvements; defensible decisions and reviews.

@@ -1,174 +1,77 @@
 # Milestones and assignments
 
-Milestones are gated by demonstrated outcomes, not calendar dates. The owner implements the assignments; the agent coaches and reviews unless implementation is explicitly requested.
+Milestones are gated by evidence, not dates. The owner writes all application code; the mentor explains, assigns, and reviews.
 
 ## M0 — Project framing
 
-Status: documentation baseline established.
-
-Exit criteria:
-- product goals and non-goals are understood;
-- proposed architecture and technology choices are reviewed by the owner;
-- open domain questions are recorded;
-- the owner agrees on the first implementation target.
+Exit: product scope/non-goals understood; C++26/Qt/toolchain policy reviewed; architecture/data questions recorded; owner approves first target.
 
 ## M1 — System design and Qt orientation
 
 ### Assignment 1: Architecture proposal
 
 Deliver:
-1. A component/dependency diagram.
-2. An initial ER diagram.
-3. Domain entity list with responsibilities and invariants.
-4. A description of how use cases reach persistence without knowing SQLite.
-5. A description of how QML reaches application behavior without containing business rules.
-6. A short list of unresolved design questions and explicit assumptions.
+1. Component/dependency diagram and runtime call flow.
+2. Initial ER diagram.
+3. Domain entities, responsibilities, invariants, and lifecycle.
+4. Transaction boundaries and failure behavior.
+5. QML-to-C++-to-use-case flow.
+6. Platform capability map: Qt API versus native adapter.
+7. C++26 portability strategy and initial compiler matrix.
+8. Open questions and assumptions.
 
-Constraints:
-- C++20, Qt 6, Qt Quick/QML, CMake, SQLite are the proposed baseline.
-- No implementation code is required.
-- Keep the domain independent of Qt UI and SQL.
-- Do not add synchronization or a backend to the initial design.
+Review: Can SQLite and QML be replaced without rewriting domain behavior? Can use cases be tested without Qt/SQLite? Who owns each QObject? How does QML reach a use case? What makes writes atomic? How are facts sourced and reconciled? What C++26 subset is common to target toolchains?
 
-Review questions:
-- Can SQLite be replaced without rewriting domain behavior?
-- Can the presentation be replaced without rewriting domain behavior?
-- Can a use case be tested without a database?
-- What owns each QObject and for how long?
-- What is the transaction boundary for creating an application and related records?
-- How do facts preserve source and time?
-- How do you represent conflicting company information?
-- How does one vacancy relate to multiple applications?
+### Assignment 2: Qt Quick/C++ prototype
 
-### Assignment 2: Qt Quick/C++ experiment
+Owner builds one company list/detail window, C++ presentation model exposed through a typed QML module, fake in-memory data, create/select/update, basic design tokens and responsive layout. No SQL and no business rules in QML.
 
-Build a small disposable or in-repository prototype:
-- one window with a company list and selected-company details;
-- C++ presentation model exposed to QML;
-- fake in-memory data only;
-- create/select/update behavior;
-- no SQL and no domain logic in QML.
+Owner explains QObject ownership, signals/slots/queued delivery, Q_PROPERTY/binding, QAbstractListModel roles/notifications, QML module registration, and QML/C++ responsibilities.
 
-Explain:
-- QObject ownership;
-- signals/slots and property notification;
-- QAbstractListModel roles and model updates;
-- what belongs in QML versus C++.
+Exit: UI works; model notifications are correct; lifetimes explicit; qmllint clean of project-owned warnings; GUI responsive; presentation can change without domain changes.
 
-Exit criteria:
-- the UI works;
-- model changes update the view correctly;
-- object lifetimes are explicit;
-- presentation can be tested/replaced without changing domain rules.
+## M2 — Portable domain/application
 
-## M2 — Domain and application layer
+Refine domain model; define invariants and lifecycle transitions; implement use cases against in-memory ports; test core without Qt/SQLite; compile C++26 portable core with GCC, Clang, MSVC; document feature limitations.
 
-Assignments:
-- refine Company, Vacancy, Application, Meeting, Question, FactObservation, and proposal concepts;
-- define value objects and invariants;
-- implement use cases against in-memory ports;
-- define application status transitions;
-- test behavior without Qt UI and without SQLite.
-
-Exit criteria:
-- domain tests run independently;
-- invalid transitions and invalid relationships are rejected;
-- application use cases depend on abstractions, not concrete infrastructure.
+Exit: independent domain tests; invalid transitions rejected; declared compiler matrix passes; application depends on contracts.
 
 ## M3 — SQLite persistence
 
-Assignments:
-- design and review the first relational schema;
-- add versioned migrations;
-- implement repositories;
-- enable and test foreign-key enforcement;
-- implement atomic use cases;
-- test rollback, uniqueness, referential integrity, and migration paths;
-- evaluate journal mode and backup behavior.
+Design schema; add forward-only migrations; implement repositories/transaction boundaries; enforce foreign keys and parameterized SQL; test rollback, constraints, migration paths, query plans; benchmark deterministic dataset; implement backup/restore.
 
-Exit criteria:
-- all core workflows persist;
-- tests create fresh databases and migrate them;
-- failed multi-step writes leave no partial records;
-- backup and restore are demonstrated.
+Exit: failed writes leave no partial state; supported versions migrate safely; restore passes integrity checks; metrics measured.
 
-## M4 — Application pipeline and meeting workflow
+## M4 — Application pipeline and meetings
 
-Assignments:
-- global application list with filters and sorting;
-- status history and next-action tracking;
-- question templates and meeting-specific checklist;
-- raw notes plus manually created structured facts;
-- company and vacancy history views.
+Global application list, filters, sorting, pagination, status history, next actions, question templates/checklists, raw notes, structured facts, company/vacancy history.
 
-Exit criteria:
-- company/vacancy/application separation is visible in both model and UI;
-- meeting mode surfaces unanswered and follow-up questions;
-- history and provenance can be inspected.
+Exit: company/vacancy/application distinct; unanswered/follow-up questions visible; provenance inspectable.
 
 ## M5 — Vacancy import
 
-Assignments:
-- define source adapter contract;
-- implement one public source adapter;
-- parse structured metadata and source-specific fields;
-- add duplicate/ambiguous match handling;
-- implement timeout, cancellation, partial result, and manual fallback;
-- add deterministic adapter tests.
+Define source contract; implement one permitted public source; parse structured metadata; handle duplicates; timeout/cancellation/partial result/manual fallback; fixture tests.
 
-Exit criteria:
-- importing a supported vacancy proposes reviewable data;
-- unsupported or unavailable sources do not break the workflow;
-- user confirmation is required before persistence.
+Exit: import produces reviewable proposals; unsupported sources degrade gracefully; user confirms before persistence.
 
 ## M6 — AI-assisted meeting processing
 
-Assignments:
-- define provider-independent note-processing port;
-- implement a deterministic fake processor first;
-- design a structured proposal format;
-- handle uncertainty, contradictions, and unclassified notes;
-- add user review/accept/reject/defer flow;
-- integrate a real provider only after consent and privacy behavior are explicit.
+Provider-independent port; deterministic fake; proposal/evidence/uncertainty format; contradictions and unclassified notes; accept/reject/defer review; real provider only after privacy/consent review.
 
-Exit criteria:
-- AI cannot write directly to repositories;
-- original commentary is retained;
-- every accepted fact can be traced to evidence;
-- conflicting facts require review.
+Exit: processor cannot write directly; raw commentary retained; accepted facts trace to evidence; conflicts require review.
 
 ## M7 — Cross-platform delivery
 
-Assignments:
-- maintain a platform support/build matrix;
-- build Windows first;
-- establish Android build and device/emulator validation;
-- establish iOS build and device/simulator validation;
-- test keyboard, lifecycle, file paths, permissions, layout and accessibility;
-- package and document releases.
+Exact platform/toolchain matrix; Windows build/runtime; Android build and device/emulator validation; iOS build and simulator/device validation; justified native adapters; lifecycle/storage/keyboard/touch/accessibility/signing/packaging tests.
 
-Exit criteria:
-- core workflows run on all three target platforms;
-- platform-specific failures are documented and fixed;
-- deployment artifacts can be reproduced.
+Exit: core workflows run on all three platforms; unsupported configurations explicit; release artifacts reproducible.
 
 ## M8 — Production quality and Senior review
 
-Assignments:
-- CI build/test matrix;
-- static analysis and sanitizer runs where supported;
-- profiling report with at least one measured improvement;
-- logging and diagnostics review;
-- backup/restore and failure-mode review;
-- architecture presentation and ADR review;
-- final code review and release checklist.
+Compiler/platform CI matrix; static analysis/sanitizers; QML lint/UI smoke; DB benchmarks/failure tests; profiling report; privacy/security and recovery review; architecture presentation/ADR/release checklist.
 
-Exit criteria:
-- quality checks are reproducible;
-- no critical data-loss or security issue is known;
-- design trade-offs can be explained and defended;
-- documentation matches the implementation.
+Exit: quality gates reproducible; no critical/high data-loss/security issue; trade-offs defensible; docs match implementation.
 
 ## Current next step
 
-Complete **M1 Assignment 1: Architecture proposal**. Do not start the production schema or full UI until the design review has resolved the major relationship and dependency questions.
+Complete **M1 Assignment 1: Architecture proposal**. Do not write production schema or full UI until relationships, dependency boundaries, compiler portability, and platform strategy have been reviewed.

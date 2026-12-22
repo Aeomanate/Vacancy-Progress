@@ -2,54 +2,59 @@
 
 - Status: Proposed; owner review required
 - Date: 2026-12-22
+- Replaces the initial C++20 proposal.
 
 ## Context
 
-The application must target Windows, Android, and iOS. The owner wants to learn modern C++ and Qt deeply while keeping presentation, business logic, and persistence independent.
+The application targets Windows, Android, and iOS. The owner explicitly requires C++26 and wants a product suitable for real users, with multi-compiler portability. Presentation, business logic, persistence, and platform behavior must remain independently testable.
 
 ## Proposed decision
 
-- C++20 for application/domain implementation.
-- Qt 6 for cross-platform application infrastructure.
-- Qt Quick/QML for the primary presentation layer.
-- CMake as the build system.
-- SQLite as the initial local database.
-- Qt SQL as the initial SQLite access option.
-- CTest plus Qt Test and a C++ unit-test framework selected during implementation.
+- ISO C++26 is the required project language mode.
+- Qt 6.12 LTS is the initial Qt baseline, with a documented upgrade review policy.
+- Qt Quick/QML is the primary UI.
+- CMake is the build system.
+- SQLite is the initial local database.
+- Qt SQL is the first persistence candidate, behind application-owned contracts.
+- The portable core is tested with GCC, Clang, and MSVC.
+- Full Qt builds use compiler/SDK combinations supported by the selected Qt release.
+- CTest, Qt Test, QML tests, and a domain test framework are selected during implementation.
 
-Use the latest suitable supported Qt 6 minor available to the actual development toolchains. Record the exact patch release and platform toolchain versions in the build documentation. Do not assume that a module or platform combination is available merely because it appears in generic Qt documentation.
+## C++26 portability policy
+
+C++26 support is feature-specific and incomplete across toolchains:
+- GCC uses -std=c++26 and documents implementation as experimental.
+- Clang uses -std=c++2c for the working-draft mode and documents a partial feature table.
+- MSVC uses /std:c++latest for implemented working-draft features; it may include experimental or not-yet-standardized functionality.
+
+Require C++26 mode but maintain a tested portable feature subset. Use feature-test macros and compile probes. Never silently fall back to C++23 and do not use a feature in shared production code until it passes the declared compiler matrix.
+
+## Qt/platform constraints
+
+Qt 6.12 has a specific supported platform/toolchain matrix. A Qt-supported toolchain is not necessarily the newest compiler. Record exact Qt kits, compilers, standard libraries, Android NDK, JDK/Gradle, Xcode, SDK, and OS versions.
+
+The portable domain/application core must compile independently of Qt. This allows broader compiler coverage even when Qt integration is tied to official kits.
 
 ## Rationale
 
-Qt Quick is designed for QML-based, touch-friendly interfaces and has C++ integration points. Qt documents Qt Quick as suitable for mobile and desktop UI development. Qt uses CMake as its primary build system.
+Qt Quick provides a shared declarative UI across desktop and mobile. C++ presentation models provide a typed boundary to use cases. A portable C++ core makes compiler coverage meaningful instead of attempting unsupported Qt/compiler combinations.
 
-SQLite supports an embedded local database and transactions. Qt SQL provides a driver-based abstraction, while its connection thread affinity must be respected.
+Qt 6.12 LTS is a stable initial base with a longer maintenance window. C++26 remains the explicit language/learning target; feature gating protects portability.
 
 ## Consequences
 
-Positive:
-- one principal UI technology across desktop and mobile;
-- explicit C++/QML boundary;
-- practical local persistence;
-- broad opportunity to learn Qt's application lifecycle and deployment tooling.
+Positive: modern language target; independently tested portable core; shared UI technology; isolated Qt/OS details; evidence-based toolchain claims.
 
-Costs and risks:
-- QML and Qt object ownership require dedicated study;
-- Android and iOS require platform-specific toolchains and validation;
-- SQLite is not a synchronization service;
-- Qt SQL has connection lifecycle and thread-affinity constraints;
-- mobile packaging/signing cannot be inferred from desktop success.
+Costs: C++26 support differs across compilers and standard libraries; Android/iOS SDK constraints may limit features; CI needs multiple toolchain jobs; QML and deployment need dedicated learning; SQLite is not synchronization.
 
 ## Alternatives considered
 
-- Qt Widgets: mature desktop UI, but not selected as the primary UI because mobile/touch support is a first-class goal.
-- A web UI: not selected because the learning goal is specifically Qt/C++.
-- PostgreSQL/server-first: deferred because the initial product is local-first and single-user.
-- Direct SQL in application services: rejected because it couples use cases to persistence.
+- C++23: more mature compiler support, rejected because the owner explicitly selected C++26.
+- Adopt every C++26 feature immediately: rejected because it harms portability.
+- Qt Widgets: mature desktop UI, not selected for shared mobile/desktop UI.
+- ORM-first: deferred until relational/query needs are understood.
+- Native UI per OS: rejected because it duplicates presentation and weakens the Qt learning goal.
 
 ## Revisit when
 
-- the selected Qt release cannot support a required target/toolchain;
-- measured persistence requirements exceed SQLite's practical fit;
-- synchronization becomes an approved product requirement;
-- Qt SQL creates a concrete limitation that justifies another persistence adapter.
+Qt support changes, a required C++26 feature is unavailable across the declared toolchains, a compiler becomes unsupported, synchronization is approved, or SQLite no longer meets measured requirements.

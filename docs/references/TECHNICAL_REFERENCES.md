@@ -1,32 +1,41 @@
 # Technical references
 
-Primary-source references used to establish the initial technical direction. Check the documentation version that matches the exact Qt/CMake/compiler toolchain selected for implementation.
+Prefer primary sources and check the version matching the actual project toolchain. Reviewed 2026-12-22.
 
-## Qt 6 and QML
+## Qt 6.12
 
-- [Qt 6.12 documentation](https://doc.qt.io/qt-6/) — current Qt documentation landing page observed during research.
-- [Introduction to Qt](https://doc.qt.io/qt-6/qt-intro.html) — Qt's UI technology and cross-platform overview.
-- [Getting started with Qt Quick applications](https://doc.qt.io/qt-6.10/qmlapplications.html) — QML and Qt Quick concepts.
-- [QML and C++ integration overview](https://doc.qt.io/qt-6.10/qtqml-cppintegration-overview.html) — separating UI and application logic.
-- [Qt Quick](https://doc.qt.io/qt-6/qtquick-index.html) — module overview and CMake integration.
-- [Using C++ models with Qt Quick views](https://doc.qt.io/qt-6/qtquick-modelviewsdata-cppmodels.html) — exposing C++ models to QML.
-- [QAbstractListModel](https://doc.qt.io/qt-6/qabstractlistmodel.html) — list model contract.
-- [QSqlDatabase](https://doc.qt.io/qt-6/qsqldatabase.html) — connection lifecycle, transactions, and thread affinity.
-- [Qt thread support](https://doc.qt.io/qt-6/threads-modules.html) — SQL connection thread restrictions.
-- [Supported platforms, Qt 6.10](https://doc.qt.io/qt-6.10/supported-platforms.html) — specific tested platform/toolchain matrix for that release.
-- [Deploying Qt applications](https://doc.qt.io/qt-6.10/deployment.html) — runtime libraries and plugin deployment.
-- [Qt for Android](https://doc.qt.io/qt-6/android.html) — Android integration and build approach.
+- [Qt 6.12 docs](https://doc.qt.io/qt-6.12/) — modules and APIs.
+- [Qt releases/support policy](https://doc.qt.io/qt-6/qt-releases.html) — lifecycle and LTS.
+- [Supported platforms, Qt 6.12](https://doc.qt.io/qt-6/supported-platforms.html) — official OS/compiler/SDK matrix.
+- [Qt Quick](https://doc.qt.io/qt-6/qtquick-index.html) — declarative UI.
+- [Qt Quick Controls](https://doc.qt.io/qt-6/qtquickcontrols-index.html) — controls and styles.
+- [Customizing Qt Quick Controls](https://doc.qt.io/qt-6/qtquickcontrols-customize.html) — app-specific control styling.
+- [Material style](https://doc.qt.io/qt-6/qtquickcontrols-material.html) — style option/trade-offs.
+- [Universal style](https://doc.qt.io/qt-6/qtquickcontrols-universal.html) — device-agnostic style.
+- [QML/C++ integration](https://doc.qt.io/qt-6/qtqml-cppintegration-overview.html) — typed boundary.
+- [C++ models with Qt Quick views](https://doc.qt.io/qt-6/qtquick-modelviewsdata-cppmodels.html) — model/view.
+- [QAbstractListModel](https://doc.qt.io/qt-6/qabstractlistmodel.html) — model contract.
+- [QSqlDatabase](https://doc.qt.io/qt-6/qsqldatabase.html) — connection lifecycle/thread affinity.
+- [Qt thread support](https://doc.qt.io/qt-6/threads-modules.html) — thread rules.
+- [Qt for Android](https://doc.qt.io/qt-6/android.html) — Android toolchain.
+- [Qt for iOS](https://doc.qt.io/qt-6/ios.html) — Xcode/iOS requirements.
 
-## SQLite
+## C++26 compiler status
 
-- [SQLite transactions](https://sqlite.org/lang_transaction.html) — transaction behavior and rollback.
-- [SQLite foreign-key support](https://www.sqlite.org/foreignkeys.html) — foreign keys are disabled by default unless enabled per connection; indexing child keys.
-- [SQLite Write-Ahead Logging](https://www.sqlite.org/wal.html) — concurrency model, same-host limitation, checkpointing, and trade-offs.
+C++26 support is feature-specific. Recheck these live tables when upgrading compilers:
+- [GCC C++ status](https://gcc.gnu.org/projects/cxx-status.html) — experimental C++26 implementation.
+- [Clang C++ status](https://clang.llvm.org/cxx_status.html) — C++2c mode and feature table.
+- [MSVC C++ conformance](https://learn.microsoft.com/en-us/cpp/overview/visual-cpp-language-conformance) — language/library feature matrix.
+- [MSVC /std option](https://learn.microsoft.com/en-us/cpp/build/reference/std-specify-language-standard-version) — /std:c++latest behavior.
+- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — ownership, RAII, interfaces, concurrency.
 
-## C++ and build engineering
+## SQLite and CMake
 
-- [C++ Core Guidelines](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines) — resource management, RAII, ownership, interfaces, and concurrency guidance.
-- [CMake tutorial: Testing and CTest](https://cmake.org/cmake/help/latest/guide/tutorial/Testing%20and%20CTest.html) — registering and running tests.
+- [SQLite transactions](https://sqlite.org/lang_transaction.html).
+- [SQLite foreign keys](https://www.sqlite.org/foreignkeys.html).
+- [SQLite WAL](https://www.sqlite.org/wal.html).
+- [CMake CXX_STANDARD](https://cmake.org/cmake/help/latest/prop_tgt/CXX_STANDARD.html).
+- [CMake/CTest tutorial](https://cmake.org/cmake/help/latest/guide/tutorial/Testing%20and%20CTest.html).
 
 ## Career research
 
@@ -34,4 +43,4 @@ Primary-source references used to establish the initial technical direction. Che
 - [Digipal — Senior Qt Developer](https://ua.linkedin.com/jobs/view/senior-qt-developer-at-digipal-4402460920)
 - [Trinetix — C++ Developer with Qt/QML](https://jobs.dou.ua/companies/trinetix/vacancies/380240/)
 
-Career listings were checked on 2026-12-22. See `docs/research/CAREER_REQUIREMENTS.md` for the observed competency summary and caveats.
+See docs/research/CAREER_REQUIREMENTS.md for the dated competency summary and limitations of the small vacancy sample.
