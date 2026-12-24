@@ -2,7 +2,9 @@
 
 ## Original request
 
-Review-discovered follow-up (not a direct user request): record the non-blocking project-documentation ownership and repetition cleanup as backlog work without expanding PR #2 implementation scope.
+> Continue
+
+This continues the documentation-ownership cleanup identified during the PR #2 review. PR #2 remains a separate prerequisite; this work is stacked on its branch and does not expand its scope.
 
 ## Review finding
 
@@ -43,8 +45,9 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 
 ## Ordered subtasks
 
-- [ ] Repair backlog task metadata | Preserve the review-discovered request in the required original-request section.
-- [ ] Capture repetition review backlog | Record the top-cluster inventory findings as a separate documentation cleanup task.
+- [x] Capture continuation request | Record the user's continuation and the agreed focused documentation scope.
+- [x] Repair backlog task metadata | Preserve the review-discovered request in the required original-request section.
+- [x] Capture repetition review backlog | Record the top-cluster inventory findings as a separate documentation cleanup task.
 - [ ] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
 - [ ] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
 - [ ] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
