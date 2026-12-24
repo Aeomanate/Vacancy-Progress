@@ -100,7 +100,7 @@
 
 ### PR #2 review disposition
 
-The complete 12-file change inventory and per-file architecture assessment are recorded in [the Harness integration review](../../P1-0-integrate-shared-harness/artefacts/integration-validation.md). Rechecked all changed files, task/commit traceability, CI caller triggers, submodule/workflow pin equality, merge-deleter permissions and PR description.
+The complete 12-file change inventory and per-file architecture assessment are recorded in [the Harness integration review](../../integrate-shared-harness/artefacts/integration-validation.md). Rechecked all changed files, task/commit traceability, CI caller triggers, submodule/workflow pin equality, merge-deleter permissions and PR description.
 
 - Previous findings PRBODY-001, INDEX-001 and OWN-001 remain resolved.
 - No new actionable implementation finding.
