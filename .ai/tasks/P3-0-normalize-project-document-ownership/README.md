@@ -12,7 +12,7 @@ The later request authorizes merging the approved PRs into `dev`, followed by a 
 
 This continuation requests a final review of both open PRs, correction of actionable in-scope findings, and refreshed exact-head evidence before handoff. At that time it did not authorize merging; the later explicit merge authorization and staged branch-model direction are recorded below.
 
-This continues the documentation-ownership cleanup identified during the PR #2 review. PR #2 remains a separate prerequisite; this work is stacked on its branch and does not expand its scope.
+This continues the documentation-ownership cleanup identified during the PR #2 review. PR #2 was the separate prerequisite and this work was originally stacked on its branch; PR #2 has since merged into `dev`, and PR #3 now targets `dev`.
 
 ## Review finding
 
