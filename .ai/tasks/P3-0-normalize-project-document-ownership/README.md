@@ -38,9 +38,9 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 
 - [ ] Every meaningful repeated cluster has an explicit keep, consolidate, or remove disposition.
 - [ ] Architecture flow and layer-responsibility details have one canonical owner.
-- [ ] Owner-authorship and technology-baseline rules have clear canonical owners; entry points link rather than re-explain them where possible.
-- [ ] Product requirements, domain model, ADRs and learning material retain their distinct purposes.
-- [ ] No accepted requirement or rationale is lost during consolidation.
+- [x] Owner-authorship and technology-baseline rules have clear canonical owners; entry points link rather than re-explain them where possible.
+- [x] Product requirements, domain model, ADRs and learning material retain their distinct purposes.
+- [x] No accepted requirement or rationale is lost during consolidation.
 - [ ] Markdown links and repository-wide repetition checks pass after the changes.
 
 ## Ordered subtasks
@@ -51,10 +51,12 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [ ] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
 - [ ] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
 - [ ] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
-- [ ] Normalize shared policy references | Link authorship and technology-baseline rules to their canonical owners.
+- [x] Normalize shared policy references | Link authorship and technology-baseline rules to their canonical owners.
 - [ ] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
 
 ## Repetition review evidence
+
+Detailed cluster-by-cluster dispositions and file ownership are recorded in [the documentation ownership review](artefacts/documentation-ownership-review.md).
 
 Source: PR #2 full-validation artifact `target-repetition-report.md` (full repository; 18 Markdown files, 21 total files).
 
