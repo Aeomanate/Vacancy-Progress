@@ -6,11 +6,7 @@ The owner writes all application code. The AI acts as technical lead, mentor, an
 
 ## Start here
 
-1. [QtMentoring.md](QtMentoring.md) — primary mentoring, architecture, portability, Qt, database, and quality instructions.
-2. [AGENTS.md](AGENTS.md) — short entry-point rules.
-3. [Product requirements](docs/product/PRODUCT_REQUIREMENTS.md).
-4. [Architecture](docs/architecture/ARCHITECTURE.md) and [domain model](docs/architecture/DOMAIN_MODEL.md).
-5. Complete the first assignment in [Milestones](docs/learning/MILESTONES.md).
+Read [INDEX.md](INDEX.md) for the mandatory repository instruction order. This README is a product overview and does not define a competing reading sequence.
 
 ## Technology direction
 
