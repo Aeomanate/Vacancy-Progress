@@ -26,15 +26,15 @@ P1 — Harness is the shared operating contract for future repository work; inte
 
 ## Acceptance criteria
 
-- [ ] Harness is registered as a canonical Git submodule pinned to a stable release.
-- [ ] Root `INDEX.md` defines the target instruction order and cleanly composes Harness and project-owned instructions.
-- [ ] Root `AGENTS.md` is a concise entry point and preserves the owner-authorship rule.
-- [ ] Shared policy/procedures are referenced from Harness, not duplicated in target docs.
-- [ ] Target-specific task, workflow and CI overlay conventions are established.
-- [ ] One CI caller uses the same pinned Harness revision, validates working branches and PR lifecycle, and avoids duplicate/post-merge validation.
-- [ ] A separate merge-deleter caller protects `main`.
-- [ ] CI and integration validation evidence is recorded; no unrun check is reported as passing.
-- [ ] PR description preserves the original task and reports owner-only settings that still require action.
+- [x] Harness is registered as a canonical Git submodule pinned to a stable release.
+- [x] Root `INDEX.md` defines the target instruction order and cleanly composes Harness and project-owned instructions.
+- [x] Root `AGENTS.md` is a concise entry point and preserves the owner-authorship rule.
+- [x] Shared policy/procedures are referenced from Harness, not duplicated in target docs.
+- [x] Target-specific task, workflow and CI overlay conventions are established.
+- [x] One CI caller uses the same pinned Harness revision, validates working branches and PR lifecycle, and avoids duplicate/post-merge validation.
+- [x] A separate merge-deleter caller protects `main`.
+- [x] CI and integration validation evidence is recorded; no unrun check is reported as passing.
+- [x] PR description preserves the original task and reports owner-only settings that still require action.
 
 ## Ordered subtasks
 
@@ -44,5 +44,15 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Establish task conventions | Add task/workflow structure without duplicating Harness policy.
 - [x] Add target CI caller | Configure PR lifecycle and short-lived branch fast checks.
 - [x] Add merge cleanup caller | Delegate closed-PR branch cleanup and protect main.
-- [ ] Validate integration package | Run shared checks and verify the generated work context.
-- [ ] Prepare review handoff | Open focused PR with exact scope and evidence.
+- [x] Validate integration package | Run shared checks and verify the generated work context.
+- [x] Prepare review handoff | Open focused PR with exact scope and evidence.
+
+
+## Historical commit mappings
+
+| Commit SHA | Original task | Subtask label | Reason |
+|---|---|---|---|
+
+## Pull-request allocation
+
+- [PR #2](https://github.com/Aeomanate/Vacancy-Progress/pull/2)
