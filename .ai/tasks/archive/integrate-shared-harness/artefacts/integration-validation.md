@@ -3,7 +3,7 @@
 ## Scope
 
 - PR: [#2](https://github.com/Aeomanate/Vacancy-Progress/pull/2)
-- Branch: `P1-integrate-shared-harness` → `main`
+- PR #2 branch: `P1-integrate-shared-harness` → `dev`; later promoted through PR #5 and synchronized by PR #6
 - Implementation reviewed at: `21fd023005024e029e82e4493e281f3b0aa10983`
 - Base: `fdbc0f70e439cf366528df8edf4d39c824f8a0bb`
 - Harness release: `1.14.0`
@@ -16,9 +16,9 @@ The complete Harness reading set, target instruction order, all target-owned pro
 | File | Responsibility and placement | Review |
 |---|---|---|
 | `.ai/README.md` | Target AI-operations ownership map | Correct placement; links to Harness rather than copying shared policy |
-| `.ai/tasks/P1-0-integrate-shared-harness/README.md` | Original request, scope, acceptance, subtask and PR traceability | Correct task owner; all authored commits resolve to exact task/subtask labels |
-| `.ai/tasks/P1-0-integrate-shared-harness/artefacts/integration-validation.md` | Review and verification evidence | Correct task artefact owner |
-| `.ai/tasks/P3-0-normalize-project-document-ownership/README.md` | Out-of-scope documentation cleanup backlog | Correct as a task-only follow-up; no implementation bundled |
+| `.ai/tasks/archive/integrate-shared-harness/README.md` | Original request, scope, acceptance, subtask and PR traceability | Correct task owner; all authored commits resolve to exact task/subtask labels |
+| `.ai/tasks/archive/integrate-shared-harness/artefacts/integration-validation.md` | Review and verification evidence | Correct task artefact owner |
+| `.ai/tasks/archive/normalize-project-document-ownership/README.md` | Out-of-scope documentation cleanup backlog | Correct as a task-only follow-up; no implementation bundled |
 | `.ai/tasks/README.md` | Target task navigation and conventions | Correct; delegates shared lifecycle to the pinned Harness workflow |
 | `.github/workflows/ci.yml` | Thin reusable CI caller | Correct; exact Harness workflow pin matches the submodule; no post-merge trigger |
 | `.github/workflows/merge-deleter.yml` | Closed-PR branch cleanup caller | Correctly separate from CI; protects `main` |
@@ -88,10 +88,10 @@ The out-of-scope follow-up is recorded in `.ai/tasks/P3-0-normalize-project-docu
 
 ## Owner-side settings and remaining handoff
 
-- Repository metadata previously reported automatic head-branch deletion disabled. Enable **Settings → General → Pull Requests → Automatically delete head branches**.
-- Branch-protection settings could not be inspected through the available GitHub connection. Verify `main` requires PR-based changes and rejects direct pushes.
-- These are owner-side repository settings, not defects in this PR. No settings were changed.
-- PR #2 is ready for review; do not merge without the owner's separate authorization.
+- Repository metadata confirms automatic head-branch deletion is enabled.
+- The active `MainProtect` ruleset covers `main` and `dev`, requires PRs, blocks deletion and non-fast-forward updates, allows merge commits only, and has no bypass actors.
+- The ruleset does not require status checks or approving reviews. Successful full CI and the user's explicit merge authorization were used as the manual gate.
+- PR #2 is merged into `dev`; PR #5 promoted the reviewed baseline to `main`; PR #6 synchronized `main` back into `dev`.
 
 ## Final full-gate revalidation after backlog task repair
 
@@ -106,3 +106,8 @@ The out-of-scope follow-up is recorded in `.ai/tasks/P3-0-normalize-project-docu
 - Work-context generation, evidence preservation, evidence-workspace cleanup and target isolation passed.
 - Exact-head Markdown link check: 78 files, 146 local targets, 170 external targets skipped, 0 missing, 0 undefined references.
 - Exact PR body check passed. No application build/test result is claimed because no application build or test suite exists.
+
+
+## Final staged integration and promotion evidence — 2026-12-24
+
+The consumer selected `main <- dev <- feature/*`, replacing the original trunk-based choice. PR #2 targeted `dev` and merged successfully; PR #3 was automatically retargeted to `dev` after PR #2's feature branch was deleted and also merged successfully. PR #4 archived the P3 documentation task. PR #5 promoted the reviewed `dev` state to `main`; PR #6 synchronized the promotion merge back into `dev`. Exact successful full gates: [51617208771](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51617208771), [51617813234](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51617813234), [51618297542](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51618297542), [51618572921](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51618572921), [51618877190](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51618877190). Both long-lived branches are protected by `MainProtect`; automatic head-branch deletion is enabled. The ruleset does not require status checks or approving reviews, so those remain manual owner policy gaps. The stale branch `docs/project-charter-and-learning-path` is still a separate cleanup item; the available GitHub connector does not expose branch deletion.

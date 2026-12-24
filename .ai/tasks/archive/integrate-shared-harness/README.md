@@ -40,9 +40,9 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] One CI caller uses the same pinned Harness revision, validates working branches and PR lifecycle, and avoids duplicate/post-merge validation.
 - [x] A separate merge-deleter caller protects both `main` and `dev`.
 - [x] CI and integration validation evidence is recorded; no unrun check is reported as passing.
-- [x] PR description preserves the original task and reports owner-only settings that still require action.
+- [x] PR description preserves the original task and accurately reports repository settings.
 - [x] PR review findings are corrected and the final ready gate passes.
-- [ ] Staged branch model is established | `dev` is created from the current `main`, feature PRs target `dev`, and promotion to `main` is a separate reviewed PR.
+- [x] Staged branch model is established | `dev` is created from the current `main`, feature PRs target `dev`, and promotion to `main` is a separate reviewed PR.
 
 ## Ordered subtasks
 
@@ -58,7 +58,18 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Correct severity classification | Classify the instruction-authority boundary change as substantial.
 - [x] Review integration PR | Inspect every changed file and resolve actionable in-scope findings.
 - [x] Complete ready gate | Record current evidence, run full validation and prepare review handoff.
-- [ ] Establish staged integration branch | Create `dev` from `main`, route feature PRs to `dev`, and document promotion/synchronization.
+- [x] Establish staged integration branch | Create `dev` from `main`, route feature PRs to `dev`, and document promotion/synchronization.
+
+## Final staged integration result
+
+- PR #2 merged feature work into `dev`: [merge commit edb2ead](https://github.com/Aeomanate/Vacancy-Progress/commit/edb2ead7893e396bf63f7e9ad8d36c785ae99c4c); full gate [51617208771](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51617208771) passed.
+- PR #3 merged documentation ownership cleanup into `dev`: [merge commit e4533cd](https://github.com/Aeomanate/Vacancy-Progress/commit/e4533cdee006c57a7cc0ed12b91dc187e75d078d); full gate [51617813234](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51617813234) passed.
+- PR #4 archived the completed P3 task in `dev`: [merge commit a80f2c3](https://github.com/Aeomanate/Vacancy-Progress/commit/a80f2c3a4105b59f314b7f83c34ca4553fab92ca); full gate [51618297542](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51618297542) passed.
+- PR #5 promoted `dev` to `main`: [merge commit 617393f](https://github.com/Aeomanate/Vacancy-Progress/commit/617393f3a7bb71884e4d97a933cc430b251a6a30); full gate [51618572921](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51618572921) passed.
+- PR #6 synchronized `main` back into `dev`: [merge commit fb11950](https://github.com/Aeomanate/Vacancy-Progress/commit/fb11950e2c4f5117c9aa65bcbd78b5e9babafa81); full gate [51618877190](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51618877190) passed.
+- `main` and `dev` are now synchronized at the same file content; subsequent feature PRs must target `dev`.
+- The active `MainProtect` ruleset covers both branches, requires PRs and merge commits, and blocks deletion/non-fast-forward updates. It does not require status checks or approving reviews. Automatic head-branch deletion is enabled.
+- No application source, build scripts, tests, QML, SQL or product implementation was added. No application build/test result is claimed.
 
 ## Historical commit mappings
 
