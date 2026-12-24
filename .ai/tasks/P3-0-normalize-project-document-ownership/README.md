@@ -53,6 +53,7 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
 - [x] Normalize shared policy references | Link authorship and technology-baseline rules to their canonical owners.
 - [ ] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
+- [x] Create separate stacked PR | Keep documentation cleanup independent from the Harness integration PR.
 
 ## Repetition review evidence
 
@@ -67,6 +68,8 @@ Source: PR #2 full-validation artifact `target-repetition-report.md` (full repos
 - ADR status metadata and short technical terms: retain; repetition is structural or too small to justify edits.
 - Other top-30 clusters: inspect individually before editing; repetition output is evidence, not an automatic deletion list.
 
-## Pull-request allocation
+## Dependencies and PR allocation
 
-- Backlog only. Do not expand PR #2 implementation scope or create a PR solely for this task.
+- Depends on PR #2: [P1 - Integrate shared Harness](https://github.com/Aeomanate/Vacancy-Progress/pull/2).
+- [PR #3](https://github.com/Aeomanate/Vacancy-Progress/pull/3) contains this separate documentation implementation and targets P1-integrate-shared-harness.
+- PR #2 must merge first; PR #3 remains draft until Harness CI is available from the default branch.
