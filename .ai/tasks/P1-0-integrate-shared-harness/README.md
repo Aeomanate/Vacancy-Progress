@@ -59,3 +59,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 ## Pull-request allocation
 
 - [PR #2](https://github.com/Aeomanate/Vacancy-Progress/pull/2)
+
+## Out-of-scope follow-up
+
+- [Normalize project documentation ownership](../P3-0-normalize-project-document-ownership/README.md) — backlog only; no implementation is included in this PR.
