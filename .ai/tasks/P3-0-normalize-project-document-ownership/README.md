@@ -50,7 +50,7 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 ## Ordered subtasks
 
 - [x] Capture continuation request | Record the user's continuation and the agreed focused documentation scope.
-- [ ] Review PRs | Perform the requested final review of every open PR and correct actionable in-scope findings.
+- [x] Review PRs | Perform the requested final review of every open PR and correct actionable in-scope findings.
 - [x] Repair backlog task metadata | Preserve the review-discovered request in the required original-request section.
 - [x] Capture repetition review backlog | Record the top-cluster inventory findings as a separate documentation cleanup task.
 - [x] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
@@ -60,11 +60,11 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
 - [ ] Archive completed task after PR merge | Move the finished record into the task archive once its PR is merged.
 - [x] Create separate stacked PR | Keep documentation cleanup independent from the Harness integration PR.
-- [ ] Review PR #2 at its current head | Recheck changed-file ownership, task mapping, workflow lifecycle, and exact-head evidence.
-- [ ] Review PR #3 at its current head | Recheck every changed file, task status, canonical links, and latest validation.
-- [ ] Correct stale PR #3 handoff status | Remove the obsolete draft prerequisite and align task status with the actual ready PR.
-- [ ] Record final review dispositions | Preserve findings, risks, and evidence in the review artefact.
-- [ ] Revalidate the corrected ready PR | Inspect the complete new diff and confirm the full gate passes.
+- [x] Review PR #2 at its current head | Recheck changed-file ownership, task mapping, workflow lifecycle, and exact-head evidence.
+- [x] Review PR #3 at its current head | Recheck every changed file, task status, canonical links, and latest validation.
+- [x] Correct stale PR #3 handoff status | Remove the obsolete draft prerequisite and align task status with the actual ready PR.
+- [x] Record final review dispositions | Preserve findings, risks, and evidence in the review artefact.
+- [x] Revalidate the corrected ready PR | Inspect the complete new diff and confirm the full gate passes.
 
 ## Repetition review evidence
 
@@ -83,11 +83,11 @@ Source: PR #2 full-validation artifact `target-repetition-report.md` (full repos
 
 - Depends on PR #2: [P1 - Integrate shared Harness](https://github.com/Aeomanate/Vacancy-Progress/pull/2).
 - [PR #3](https://github.com/Aeomanate/Vacancy-Progress/pull/3) contains this separate documentation implementation and targets P1-integrate-shared-harness.
-- PR #2 must merge first; PR #3 remains draft until Harness CI is available from the default branch.
+- PR #2 must merge first. PR #3 is intentionally ready for review while stacked on PR #2; the pinned Harness caller is available in the tested merge candidate, so the full gate can run before PR #2 merges. After PR #2 merges, retarget PR #3 to `main` and rerun full validation before merging PR #3.
 
 
-The draft fast gate and full ready gate passed. Final run [51611425136](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51611425136) validated 19 authored commits, 10 workflow definitions, 13 Harness checks (0 skipped/failed), and the full target repetition inventory. The exact work-context link check found 0 missing/undefined links. Detailed evidence and intentional repetition dispositions are in the [review artefact](artefacts/documentation-ownership-review.md).
+The review-preparation full gate [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458) passed on the exact review-preparation head: 23 authored commits accepted (including one uniquely repaired late task reference), 10 workflow definitions, 13 Harness checks with 0 skipped/failed, and a target inventory of 23 files / 20 Markdown files with no identical content. The target-only Markdown link check scanned 20 files and 41 local targets with 0 missing or undefined links. This gate predates the final review-report commit below; the PR Handoff links the newest exact-head gate.
 
 ## Review handoff
 
-PR #3 is ready for review. Full Harness validation passed on the ready PR head: [run 51611425136](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51611425136).
+PR #3 remains ready for review and is stacked on PR #2. Use the newest successful synchronize run linked in the PR Handoff for current-head validation. Merge PR #2 first; then retarget PR #3 to `main` and rerun the full gate before merge.

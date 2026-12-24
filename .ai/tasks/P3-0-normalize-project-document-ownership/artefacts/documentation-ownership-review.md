@@ -88,3 +88,59 @@
 - Exact work-context Markdown link check: 79 Markdown files, 150 local targets, 175 external targets skipped, 0 missing, 0 undefined references.
 - Work-context generation, evidence preservation, workspace cleanup, target isolation and optional target checks passed.
 - Target build/test commands remain unconfigured; no application build or test result is claimed.
+
+
+## Final cross-PR review pass — 2026-12-24
+
+### Scope and exact revisions
+
+- PR #2: `main` → `P1-integrate-shared-harness`; reviewed current head with full gate [51607688801](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51607688801).
+- PR #3: `P1-integrate-shared-harness` → `P3-normalize-documentation-ownership); reviewed head before this report update with full gate [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458).
+- Both PRs were open, ready for review and mergeable. Neither had submitted reviews, inline review threads, or discussion comments.
+
+### PR #2 review disposition
+
+The complete 12-file change inventory and per-file architecture assessment are recorded in [the Harness integration review](../../P1-0-integrate-shared-harness/artefacts/integration-validation.md). Rechecked all changed files, task/commit traceability, CI caller triggers, submodule/workflow pin equality, merge-deleter permissions and PR description.
+
+- Previous findings PRBODY-001, INDEX-001 and OWN-001 remain resolved.
+- No new actionable implementation finding.
+- Full gate [51607688801](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51607688801): 19 authored commits accepted; 10 workflow definitions; 13 Harness checks, 0 skipped/failed; target repetition inventory 22 files / 19 Markdown files, no identical files.
+- The latest PR body now reflects verified repository settings: automatic head-branch deletion is enabled and the active MainProtect ruleset requires PRs for the default branch.
+
+### PR #3 file-level review
+
+| File | Placement and responsibility | Review disposition |
+|---|---|---|
+| `.ai/tasks/P3-0-normalize-project-document-ownership/README.md` | Correct — owns request, scope, subtasks, dependencies and task handoff | Fixed stale draft prerequisite and superseded gate reference; task history preserved |
+| `.ai/tasks/P3-0-normalize-project-document-ownership/artefacts/documentation-ownership-review.md` | Correct — owns cluster dispositions, file ownership and review evidence | Added this exact-head cross-PR review record |
+| `QtMentoring.md` | Correct — mentor guidance, learning agenda, alternatives and quality budgets | Architecture duplication removed; links point to canonical contracts |
+| `docs/architecture/ARCHITECTURE.md` | Correct — canonical runtime, layer, dependency, persistence, async and adapter contract | No new finding |
+| `README.md` | Correct — product overview and navigation | Defers mandatory reading order to INDEX |
+| `docs/decisions/ADR-0001-platform-and-stack.md` | Correct — proposed decision and rationale | Remains Proposed; detailed operational C++26 policy links to its owner |
+| `docs/learning/MILESTONES.md` | Correct — assignment deliverables and evidence-based exits | Duplicate authorship sentence removed without losing milestone requirements |
+
+### Findings and correction status
+
+| ID | Severity / confidence | Finding | Correction and validation |
+|---|---|---|---|
+| VP3-001 | Minor / confirmed | Task handoff claimed PR #3 must remain draft until Harness CI reaches `main`, despite the PR being ready and full validation succeeding on the stacked base. The same section pointed to an older run and commit count. | Corrected the dependency/handoff text; current exact-head validation is linked from the PR Handoff. |
+| VP3-002 | Minor / confirmed | The first review-capture commit used the task prefix `Review PRs` before that exact subtask existed, so run [51615041774](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615041774) rejected its commit mapping. | Added the unique `Review PRs` task item append-only. No commit was amended or rewritten. Run [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458) accepted all 23 authored commits; the late reference was accepted with a warning. |
+| VP2-001 | Minor / confirmed | PR #2's handoff still said automatic branch deletion was disabled and main protection was unverified. | Updated PR #2's handoff from live repository metadata and the active MainProtect ruleset. No repository setting was changed. |
+
+No actionable in-scope defect remains in either PR. The first failed review-capture run is retained as evidence; its only failing check was the missing task label, and the append-only repair is accepted by the subsequent full run.
+
+### Verified repository settings and residual state
+
+- `delete_branch_on_merge=true`: automatic deletion of merged PR head branches is enabled.
+- Active `MainProtect` ruleset targets `~DEFAULT_BRANCH` and `refs/heads/dev`; it requires PRs, blocks branch deletion and non-fast-forward updates, allows merge commits only, and has no bypass actors. It does not require an approving review.
+- No `dev` branch currently exists; its ruleset target is dormant and does not change the current `main` plus short-lived PR branch model.
+- `docs/project-charter-and-learning-path` is stale: comparison with `main` reports 0 commits ahead, 1 behind and no changed files. The available GitHub connection exposes no branch-delete action, so it was not deleted.
+- PR #3 remains stacked on PR #2. Merge #2 first, retarget #3 to `main`, then run the full gate again before merging #3.
+- No application source, build scripts, tests, QML, SQL or CI implementation was introduced by PR #3. No target build/test commands are configured; no application build/test result is claimed.
+
+### Exact review-preparation validation
+
+- PR #2 full gate [51607688801](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51607688801): 19 authored commits; 10 workflow definitions; 13 Harness checks, 0 skipped/failed; target inventory 22 files / 19 Markdown, no identical files.
+- PR #3 full gate [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458): 23 authored commits; 10 workflow definitions; 13 Harness checks, 0 skipped/failed; workflow self-tests 10 merge-deleter + 19 release-table + 4 development-sync scenarios passed; target inventory 23 files / 20 Markdown, no identical files; Harness inventory 103 files / 59 Markdown, no identical files.
+- Target-only Markdown validation on the exact PR #3 work context: 20 Markdown files, 41 local targets, 39 external targets skipped, 0 missing, 0 undefined.
+- Harness Markdown validation: 59 Markdown files, 109 local targets, 138 external targets skipped, 0 missing, 0 undefined.
