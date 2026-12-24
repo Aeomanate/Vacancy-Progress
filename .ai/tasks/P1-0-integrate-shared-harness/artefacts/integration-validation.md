@@ -4,10 +4,10 @@
 
 - PR: [#2](https://github.com/Aeomanate/Vacancy-Progress/pull/2)
 - Branch: `P1-integrate-shared-harness` → `main`
-- Reviewed PR head: `21fd023005024e029e82e4493e281f3b0aa10983`
+- Implementation reviewed at: `21fd023005024e029e82e4493e281f3b0aa10983`
 - Base: `fdbc0f70e439cf366528df8edf4d39c824f8a0bb`
 - Harness release: `1.14.0`
-- Changed files: 11
+- Implementation files: 11; a separate backlog-only follow-up record was added afterward.
 
 The complete Harness reading set, target instruction order, all target-owned project documents, active task record, PR body, complete PR diff, CI evidence and relevant reusable integration guidance were inspected.
 
@@ -18,6 +18,7 @@ The complete Harness reading set, target instruction order, all target-owned pro
 | `.ai/README.md` | Target AI-operations ownership map | Correct placement; links to Harness rather than copying shared policy |
 | `.ai/tasks/P1-0-integrate-shared-harness/README.md` | Original request, scope, acceptance, subtask and PR traceability | Correct task owner; all authored commits resolve to exact task/subtask labels |
 | `.ai/tasks/P1-0-integrate-shared-harness/artefacts/integration-validation.md` | Review and verification evidence | Correct task artefact owner |
+| `.ai/tasks/P3-0-normalize-project-document-ownership/README.md` | Out-of-scope documentation cleanup backlog | Correct as a task-only follow-up; no implementation bundled |
 | `.ai/tasks/README.md` | Target task navigation and conventions | Correct; delegates shared lifecycle to the pinned Harness workflow |
 | `.github/workflows/ci.yml` | Thin reusable CI caller | Correct; exact Harness workflow pin matches the submodule; no post-merge trigger |
 | `.github/workflows/merge-deleter.yml` | Closed-PR branch cleanup caller | Correctly separate from CI; protects `main` |
@@ -37,29 +38,57 @@ The complete Harness reading set, target instruction order, all target-owned pro
 
 No actionable in-scope finding remains. No application implementation was added.
 
-## Exact-head draft validation
+## Full repetition review
 
-- Run: [51606199848](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51606199848) — successful on the reviewed PR head.
+The full target inventory scanned 21 files (18 Markdown) and found no identical file contents. The top 30 phrase clusters and all five repeated-sentence entries were inspected.
+
+| Cluster group | Disposition |
+|---|---|
+| Architecture flow, read/write flow, application-layer boundaries, composition root, infrastructure boundaries and service-locator guidance (`QtMentoring.md` vs `docs/architecture/ARCHITECTURE.md`) | Meaningful duplication; recorded for a separate documentation-ownership task. Do not expand this integration PR. |
+| Question lifecycle states (`PRODUCT_REQUIREMENTS.md` vs `DOMAIN_MODEL.md`) | Keep; one specifies user-visible behavior, the other the conceptual model. |
+| Owner-authorship statements across entry points and milestones | Keep the non-negotiable boundary in entry points; reduce unnecessary explanatory copies in the separate cleanup task. |
+| C++26/Qt baseline and feature-support summaries across README, ADR, mentor playbook and references | Keep concise audience-specific summaries; the cleanup task will establish canonical detailed owners and links. |
+| ADR status metadata | Keep; repeated structured metadata is intentional. |
+| Unit-of-work/transaction-port term in mentor guidance and learning exercise | Keep; concept guidance and learning exercise have distinct purposes. |
+| Short technical terms, API names and isolated 4–6-word overlaps | Keep; not actionable duplication. |
+| Repeated phrase within the mentor playbook about long vacancy descriptions and meeting notes | Review in the documentation cleanup task; no behavior or requirement change in this PR. |
+
+The out-of-scope follow-up is recorded in `.ai/tasks/P3-0-normalize-project-document-ownership/README.md`. No duplicate content was deleted as an automatic response to the profiler.
+
+## Draft validation before the ready transition
+
+- Run: [51606199848](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51606199848) — successful draft fast gate.
 - Evidence artifact: `harness-evidence-a401700562441048b32e53f3ff764cf5140173ad` (artifact ID `17775384410`).
-- Tested target merge candidate: `a401700562441048b32e53f3ff764cf5140173ad`.
-- Target PR head: `21fd023005024e029e82e4493e281f3b0aa10983`.
+- Target PR head: `21fd023005024e029e82e4493e281f3b0aa10983`; tested merge candidate: `a401700562441048b32e53f3ff764cf5140173ad`.
 - Harness workflow SHA and submodule pin: `435edc8a064b09ab10b68047cf271f98327246ee` (exact match).
 - Work-context manifest: 124 files; target, Harness workflow and pinned gitlink revisions agree.
 - Commit validation: 10 authored commits checked, 10 accepted; no unresolved task mappings.
-- Workflow validation: 10 definitions passed.
-- Harness workflow self-tests: 10 merge-deleter, 19 development-release-table and 4 development-sync scenarios passed.
+- Workflow validation: 10 definitions passed; workflow self-tests passed (10 merge-deleter, 19 release-table and 4 development-sync scenarios).
 - Harness fast adapter: 13 executed, 0 skipped, 0 failed.
-- Fast repetition review: passed for the triggering commit; full target inventory was skipped while the PR was draft.
+- Full target repetition inventory was skipped while draft.
+
+## Full ready-gate validation
+
+- Run: [51606655251](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51606655251) — successful after the ready-for-review transition.
+- Evidence artifact: `harness-evidence-97d28e9a9206035f1cd1abe64fb8f88022c8f5ae` (artifact ID `17775762937`).
+- Target PR head: `c8f90e39af6a443d087f716a57976ebb374c0a03`; tested merge candidate: `97d28e9a9206035f1cd1abe64fb8f88022c8f5ae`.
+- Harness workflow SHA and submodule pin: `435edc8a064b09ab10b68047cf271f98327246ee` (exact match).
+- Commit validation: 12 authored commits checked, 12 accepted; no unresolved task mappings.
+- Workflow validation: 10 definitions passed; 10 + 19 + 4 workflow self-tests passed.
+- Harness full adapter: 13 executed, 0 skipped, 0 failed.
+- Full target repetition inventory: 21 files, 18 Markdown files; no identical files; top 30 clusters and five repeated sentences reviewed.
+- Work-context build and target isolation checks passed.
 - Target build/test checks: none configured; the repository has no application source, build system or test suite yet.
 
 ## Additional local validation
 
 - PR body: `check_pr_body.sh` passed with the corrected severity table.
 - Markdown links on the exact tested work-context target: 77 files, 145 local targets, 170 external targets skipped, 0 missing, 0 undefined references.
+- The backlog-only task record contains no new local links; the next full PR run validates its inclusion.
 
-## Owner-side settings and remaining gate
+## Owner-side settings and remaining handoff
 
 - Repository metadata previously reported automatic head-branch deletion disabled. Enable **Settings → General → Pull Requests → Automatically delete head branches**.
 - Branch-protection settings could not be inspected through the available GitHub connection. Verify `main` requires PR-based changes and rejects direct pushes.
 - These are owner-side repository settings, not defects in this PR. No settings were changed.
-- Full validation and the target-wide repetition inventory are intentionally triggered by marking the reviewed PR ready. Do not merge without the owner's separate authorization.
+- PR #2 is ready for review; do not merge without the owner's separate authorization.
