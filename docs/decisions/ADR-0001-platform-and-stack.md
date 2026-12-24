@@ -23,6 +23,7 @@ The application targets Windows, Android, and iOS. The owner explicitly requires
 ## C++26 portability policy
 
 C++26 mode is required, but feature support is compiler-specific. The operational rules for the portable feature subset, feature-test macros, compile probes, and no-downgrade requirement are owned by [QtMentoring.md](../../QtMentoring.md#c26-without-sacrificing-portability). This ADR records the decision to require C++26 mode and test shared production code against the declared compiler matrix.
+
 ## Qt/platform constraints
 
 Qt 6.12 has a specific supported platform/toolchain matrix. A Qt-supported toolchain is not necessarily the newest compiler. Record exact Qt kits, compilers, standard libraries, Android NDK, JDK/Gradle, Xcode, SDK, and OS versions.
