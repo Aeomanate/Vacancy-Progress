@@ -4,6 +4,10 @@
 
 > Continue
 
+> Continue reviews and fixes. Make all ready
+
+This continuation requests a final review of both open PRs, correction of actionable in-scope findings, and refreshed exact-head evidence before handoff. It does not authorize merging either PR.
+
 This continues the documentation-ownership cleanup identified during the PR #2 review. PR #2 remains a separate prerequisite; this work is stacked on its branch and does not expand its scope.
 
 ## Review finding
@@ -55,6 +59,11 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
 - [ ] Archive completed task after PR merge | Move the finished record into the task archive once its PR is merged.
 - [x] Create separate stacked PR | Keep documentation cleanup independent from the Harness integration PR.
+- [ ] Review PR #2 at its current head | Recheck changed-file ownership, task mapping, workflow lifecycle, and exact-head evidence.
+- [ ] Review PR #3 at its current head | Recheck every changed file, task status, canonical links, and latest validation.
+- [ ] Correct stale PR #3 handoff status | Remove the obsolete draft prerequisite and align task status with the actual ready PR.
+- [ ] Record final review dispositions | Preserve findings, risks, and evidence in the review artefact.
+- [ ] Revalidate the corrected ready PR | Inspect the complete new diff and confirm the full gate passes.
 
 ## Repetition review evidence
 
