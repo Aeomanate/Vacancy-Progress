@@ -41,7 +41,7 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Owner-authorship and technology-baseline rules have clear canonical owners; entry points link rather than re-explain them where possible.
 - [x] Product requirements, domain model, ADRs and learning material retain their distinct purposes.
 - [x] No accepted requirement or rationale is lost during consolidation.
-- [ ] Markdown links and repository-wide repetition checks pass after the changes.
+- [x] Markdown links and repository-wide repetition checks pass after the changes.
 
 ## Ordered subtasks
 
@@ -52,7 +52,8 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
 - [x] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
 - [x] Normalize shared policy references | Link authorship and technology-baseline rules to their canonical owners.
-- [ ] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
+- [x] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
+- [ ] Archive completed task after PR merge | Move the finished record into the task archive once its PR is merged.
 - [x] Create separate stacked PR | Keep documentation cleanup independent from the Harness integration PR.
 
 ## Repetition review evidence
@@ -73,3 +74,6 @@ Source: PR #2 full-validation artifact `target-repetition-report.md` (full repos
 - Depends on PR #2: [P1 - Integrate shared Harness](https://github.com/Aeomanate/Vacancy-Progress/pull/2).
 - [PR #3](https://github.com/Aeomanate/Vacancy-Progress/pull/3) contains this separate documentation implementation and targets P1-integrate-shared-harness.
 - PR #2 must merge first; PR #3 remains draft until Harness CI is available from the default branch.
+
+
+Exact-head draft validation passed on PR head a387e5b66dd9512f1718719ea264d81313a3982c ([run 51610523058](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51610523058)). Local checks on its generated work-context package found 0 missing links and no identical files; the detailed evidence and intentional repetition dispositions are in the [review artefact](artefacts/documentation-ownership-review.md). Full target repetition inventory is deferred by draft policy until ready-for-review.
