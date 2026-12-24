@@ -22,12 +22,7 @@ The application targets Windows, Android, and iOS. The owner explicitly requires
 
 ## C++26 portability policy
 
-C++26 support is feature-specific and incomplete across toolchains:
-- GCC uses -std=c++26 and documents implementation as experimental.
-- Clang uses -std=c++2c for the working-draft mode and documents a partial feature table.
-- MSVC uses /std:c++latest for implemented working-draft features; it may include experimental or not-yet-standardized functionality.
-
-Require C++26 mode but maintain a tested portable feature subset. Use feature-test macros and compile probes. Never silently fall back to C++23 and do not use a feature in shared production code until it passes the declared compiler matrix.
+C++26 mode is required, but feature support is compiler-specific. The operational rules for the portable feature subset, feature-test macros, compile probes, and no-downgrade requirement are owned by [QtMentoring.md](../../QtMentoring.md#c26-without-sacrificing-portability). This ADR records the decision to require C++26 mode and test shared production code against the declared compiler matrix.
 
 ## Qt/platform constraints
 
