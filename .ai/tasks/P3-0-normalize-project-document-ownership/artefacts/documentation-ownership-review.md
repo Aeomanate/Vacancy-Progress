@@ -144,3 +144,16 @@ No actionable in-scope defect remains in either PR. The first failed review-capt
 - PR #3 full gate [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458): 23 authored commits; 10 workflow definitions; 13 Harness checks, 0 skipped/failed; workflow self-tests 10 merge-deleter + 19 release-table + 4 development-sync scenarios passed; target inventory 23 files / 20 Markdown, no identical files; Harness inventory 103 files / 59 Markdown, no identical files.
 - Target-only Markdown validation on the exact PR #3 work context: 20 Markdown files, 41 local targets, 39 external targets skipped, 0 missing, 0 undefined.
 - Harness Markdown validation: 59 Markdown files, 109 local targets, 138 external targets skipped, 0 missing, 0 undefined.
+
+
+## Staged integration update — 2026-12-24
+
+The user directed the repository to use `main <- dev <- feature/*`; this supersedes the earlier trunk-based choice. The decision and exact task capture live in the P1 Harness integration task.
+
+- Created `dev` from `main` at the then-current main head; the branches were identical at creation.
+- Retargeted PR #2 to `dev`; full gate [51617208771](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51617208771) passed on its exact merge candidate. It accepted 21 authored commit subjects, validated 10 workflow definitions, ran 13 Harness checks with 0 skipped/failed, and passed the 10 merge-deleter, 19 release-table and 4 development-sync self-tests.
+- Merged PR #2 into `dev` with merge commit `edb2ead7893e396bf63f7e9ad8d36c785ae99c4c`. Automatic branch deletion removed its feature branch; PR #3 was automatically retargeted to `dev`.
+- PR #3's base comparison against `dev` shows seven changed files, all within the original documentation-ownership task; its P3 task README and review artefact are the only task/evidence files changed.
+- Updated the PR #3 task handoff to reflect the completed dependency and new merge order. This task-record correction is committed separately and requires a new exact-head full gate before PR #3 merges.
+- The active ruleset covers both `main` and `dev`, requires PRs and merge commits, and blocks deletion/non-fast-forward updates. It does not require status checks or approving reviews; manual review and successful full CI remain the migration gate.
+- Next: merge PR #3 into `dev` after its exact-head full gate passes, then open a separate `dev` → `main` promotion PR with the complete change inventory.

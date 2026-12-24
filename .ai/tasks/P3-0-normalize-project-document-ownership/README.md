@@ -6,7 +6,11 @@
 
 > Continue reviews and fixes. Make all ready
 
-This continuation requests a final review of both open PRs, correction of actionable in-scope findings, and refreshed exact-head evidence before handoff. It does not authorize merging either PR.
+> Continue merging. Why didn't you use dev already?
+
+The later request authorizes merging the approved PRs into `dev`, followed by a separate reviewed promotion PR from `dev` to `main`. The canonical branch-model decision and implementation are recorded in the P1 Harness integration task.
+
+This continuation requests a final review of both open PRs, correction of actionable in-scope findings, and refreshed exact-head evidence before handoff. At that time it did not authorize merging; the later explicit merge authorization and staged branch-model direction are recorded below.
 
 This continues the documentation-ownership cleanup identified during the PR #2 review. PR #2 remains a separate prerequisite; this work is stacked on its branch and does not expand its scope.
 
@@ -65,6 +69,7 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Correct stale PR #3 handoff status | Remove the obsolete draft prerequisite and align task status with the actual ready PR.
 - [x] Record final review dispositions | Preserve findings, risks, and evidence in the review artefact.
 - [x] Revalidate the corrected ready PR | Inspect the complete new diff and confirm the full gate passes.
+- [ ] Update merge handoff after staged-flow decision | Reconcile PR #3's dependency, target branch and merge authorization.
 
 ## Repetition review evidence
 
@@ -81,9 +86,9 @@ Source: PR #2 full-validation artifact `target-repetition-report.md` (full repos
 
 ## Dependencies and PR allocation
 
-- Depends on PR #2: [P1 - Integrate shared Harness](https://github.com/Aeomanate/Vacancy-Progress/pull/2).
-- [PR #3](https://github.com/Aeomanate/Vacancy-Progress/pull/3) contains this separate documentation implementation and targets P1-integrate-shared-harness.
-- PR #2 must merge first. PR #3 is intentionally ready for review while stacked on PR #2; the pinned Harness caller is available in the tested merge candidate, so the full gate can run before PR #2 merges. After PR #2 merges, retarget PR #3 to `main` and rerun full validation before merging PR #3.
+- Depends on PR #2: [P1 - Integrate shared Harness](https://github.com/Aeomanate/Vacancy-Progress/pull/2), now merged into `dev`.
+- [PR #3](https://github.com/Aeomanate/Vacancy-Progress/pull/3) contains this separate documentation implementation and now targets `dev`.
+- PR #2 merged into `dev` with merge commit `edb2ead7893e396bf63f7e9ad8d36c785ae99c4c`. Its feature branch was automatically deleted; GitHub retargeted PR #3 to `dev`. Run the full gate on PR #3's current head/base, then merge it into `dev`. Stable `main` promotion is a separate PR from `dev` to `main`.
 
 
 The review-preparation full gate [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458) passed on the exact review-preparation head: 23 authored commits accepted (including one uniquely repaired late task reference), 10 workflow definitions, 13 Harness checks with 0 skipped/failed, and a target inventory of 23 files / 20 Markdown files with no identical content. The target-only Markdown link check scanned 20 files and 41 local targets with 0 missing or undefined links. This gate predates the final review-report commit below; the PR Handoff links the newest exact-head gate.
