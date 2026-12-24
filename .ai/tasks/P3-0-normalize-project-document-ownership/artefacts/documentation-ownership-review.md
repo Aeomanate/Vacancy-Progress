@@ -49,3 +49,10 @@
 - Entry points retain the non-negotiable owner-authorship boundary.
 - Question states and learning/pattern examples remain in their distinct behavioral and educational contexts.
 - No application code, tests, build scripts, QML, SQL or CI implementation was changed.
+
+## Implementation revision
+
+- PR base: P1-integrate-shared-harness at 4573f36d8747779748a1df19e38dc89d3e18200c.
+- Draft implementation head before this evidence update: 34799a3d2575d0f2e2985c0fe69c433f6fd833d1.
+- Changed files: QtMentoring.md, docs/architecture/ARCHITECTURE.md, README.md, docs/decisions/ADR-0001-platform-and-stack.md, docs/learning/MILESTONES.md, and this task's README/artefact.
+- No product requirement, accepted decision, application source, test, build script, QML, SQL, or CI file was changed.
