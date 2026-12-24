@@ -50,6 +50,7 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 ## Ordered subtasks
 
 - [x] Capture continuation request | Record the user's continuation and the agreed focused documentation scope.
+- [ ] Review PRs | Perform the requested final review of every open PR and correct actionable in-scope findings.
 - [x] Repair backlog task metadata | Preserve the review-discovered request in the required original-request section.
 - [x] Capture repetition review backlog | Record the top-cluster inventory findings as a separate documentation cleanup task.
 - [x] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
