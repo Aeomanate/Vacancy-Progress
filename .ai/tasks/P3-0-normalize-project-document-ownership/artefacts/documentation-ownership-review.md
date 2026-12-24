@@ -74,4 +74,17 @@
 - Target-only repetition inventory: 23 files, 20 Markdown files; no identical file contents. The top 30 clusters were reviewed; remaining matches are intentional summaries, distinct learning/behavior contexts, or historical audit evidence.
 - The local repetition scan excluded the Harness submodule and scanned the extracted exact work-context filesystem because the ZIP does not contain a Git checkout.
 - PR body checker: passed (Problem/Impact sections, section order, severity table and list nesting).
-- Full target repetition inventory and all non-draft PR checks will run on the ready-for-review transition.
+- Full target repetition inventory and all non-draft PR checks passed on the ready-for-review transition; see final evidence below.
+
+## Full ready-gate validation
+
+- Run: [51611425136](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51611425136) — successful full gate.
+- PR head: 042b6c4c6860d95525639ac96f479ca5e7ee470b.
+- Tested target merge candidate: 698ae680b115f55d61c441c02818c03f1a2ab59d.
+- Commit validation: 19 authored commits accepted; no unresolved task mappings.
+- Workflow validation: 10 definitions passed; workflow self-tests passed (10 merge-deleter, 19 development-release-table, 4 development-sync scenarios).
+- Harness full adapter: 13 executed, 0 skipped, 0 failed.
+- Full target repetition inventory: 23 files, 20 Markdown files; no identical file contents. The top 30 clusters and all five repeated-sentence entries were reviewed; remaining overlaps are intentional summaries, distinct behavior/learning contexts, or historical audit evidence.
+- Exact work-context Markdown link check: 79 Markdown files, 150 local targets, 175 external targets skipped, 0 missing, 0 undefined references.
+- Work-context generation, evidence preservation, workspace cleanup, target isolation and optional target checks passed.
+- Target build/test commands remain unconfigured; no application build or test result is claimed.
