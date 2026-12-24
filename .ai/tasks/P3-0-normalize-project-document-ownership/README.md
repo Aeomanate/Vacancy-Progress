@@ -1,5 +1,9 @@
 # Normalize project documentation ownership
 
+## Original request
+
+Review-discovered follow-up (not a direct user request): record the non-blocking project-documentation ownership and repetition cleanup as backlog work without expanding PR #2 implementation scope.
+
 ## Review finding
 
 The full Harness integration review surfaced repeated authoritative prose across the project documentation. The largest meaningful clusters duplicate architecture flow and layer responsibilities between `QtMentoring.md` and `docs/architecture/ARCHITECTURE.md`. Other repeated phrases cover question states, C++26/Qt baseline summaries, owner-authorship rules, and standard ADR metadata.
@@ -39,6 +43,7 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 
 ## Ordered subtasks
 
+- [ ] Repair backlog task metadata | Preserve the review-discovered request in the required original-request section.
 - [ ] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
 - [ ] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
 - [ ] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
