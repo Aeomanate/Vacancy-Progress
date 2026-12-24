@@ -119,7 +119,7 @@ The mentoring task is to make the owner explain each boundary, its failure behav
 
 ## 5. Qt flow the owner must master
 
-The QML/C++ design contract lives in [Architecture](docs/architecture/ARCHITECTURE.md#5-qml-integration). This section is the learning checklist: the owner must be able to explain Qt's runtime and object model, not maintain a second set of architecture rules.
+The QML/C++ design contract lives in [Architecture](docs/architecture/ARCHITECTURE.md#5-qtqml-integration). This section is the learning checklist: the owner must be able to explain Qt's runtime and object model, not maintain a second set of architecture rules.
 
 - **QObject ownership:** explain parent-child ownership, destruction, guarded pointers, ownership transfer, and the distinction between QObject and value types.
 - **Signals/slots/event loop:** explain direct versus queued connections, thread affinity, reentrancy, connection lifetime, and destruction behavior.
