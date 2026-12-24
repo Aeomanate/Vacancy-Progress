@@ -6,6 +6,8 @@ Use pragmatic dependency inversion inspired by Hexagonal/Clean Architecture. Bou
 
 Support replacing QML presentation and SQLite persistence, testing the portable C++26 core without Qt/database, adding vacancy sources without changing use cases, and adding OS capabilities without leaking native APIs.
 
+This document is the canonical architecture contract for runtime flow, layer responsibilities, dependencies, persistence, asynchronous work, and platform/external adapters. [QtMentoring.md](../../QtMentoring.md) owns mentoring guidance, learning expectations, and project quality budgets; it links here instead of maintaining a parallel architecture description.
+
 ## 2. Runtime flow
 
 ~~~text

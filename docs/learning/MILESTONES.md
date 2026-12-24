@@ -1,6 +1,6 @@
 # Milestones and assignments
 
-Milestones are gated by evidence, not dates. The owner writes all application code; the mentor explains, assigns, and reviews.
+Milestones are gated by evidence, not dates.
 
 ## M0 — Project framing
 
