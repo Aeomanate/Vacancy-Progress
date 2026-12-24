@@ -22,7 +22,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 
 ## Context and constraints
 
-- Use the user-approved staged integration model: `main <- dev <- feature/*`; feature PRs target `dev`, and a separate promotion PR moves reviewed `dev` to `main. The previous trunk-based choice is superseded by the user's explicit direction recorded below.
+- Use the user-approved staged integration model: `main <- dev <- feature/*`; feature PRs target `dev`, and a separate promotion PR moves reviewed `dev` to `main`. The previous trunk-based choice is superseded by the user's explicit direction recorded below.
 - Keep the repository owner's application-code authorship rule intact. Harness integration may add only repository governance, documentation, submodule and CI integration files explicitly authorized by the user.
 - Pin a stable Harness release; keep the submodule gitlink and reusable workflow ref on the same exact release commit.
 - Preserve `QtMentoring.md` and existing product/architecture documentation as consumer-owned authority.
