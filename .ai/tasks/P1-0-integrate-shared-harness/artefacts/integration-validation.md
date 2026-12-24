@@ -92,3 +92,17 @@ The out-of-scope follow-up is recorded in `.ai/tasks/P3-0-normalize-project-docu
 - Branch-protection settings could not be inspected through the available GitHub connection. Verify `main` requires PR-based changes and rejects direct pushes.
 - These are owner-side repository settings, not defects in this PR. No settings were changed.
 - PR #2 is ready for review; do not merge without the owner's separate authorization.
+
+## Final full-gate revalidation after backlog task repair
+
+- Run: [51607426744](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51607426744) — successful on the updated ready PR.
+- Evidence artifact: `harness-evidence-0886bea2f27b373cafab2eb3b69be515f3e31b4a` (artifact ID `17775563997`).
+- PR head: `2ae6ccb17cf799ed5305c8568118ef913547ed0d`; tested target merge candidate: `0886bea2f27b373cafab2eb3b69be515f3e31b4a`.
+- Commit validation: 17 authored commits accepted. The original backlog-capture commit was repaired through an exact append-only task/subtask entry; the checker accepted it with a warning and no history rewrite.
+- Harness workflow validation: 10 definitions passed; workflow self-tests passed (10 merge-deleter, 19 release-table and 4 development-sync scenarios).
+- Harness full adapter: 13 executed, 0 skipped, 0 failed.
+- Full target repetition inventory: 22 files, 19 Markdown files; no identical files. The top 30 clusters and five repeated-sentence entries were reviewed and dispositions recorded above.
+- Full Harness repetition inventory: 103 files, 59 Markdown files; no identical files.
+- Work-context generation, evidence preservation, evidence-workspace cleanup and target isolation passed.
+- Exact-head Markdown link check: 78 files, 146 local targets, 170 external targets skipped, 0 missing, 0 undefined references.
+- Exact PR body check passed. No application build/test result is claimed because no application build or test suite exists.
