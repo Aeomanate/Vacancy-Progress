@@ -18,7 +18,7 @@ The owner is the engineer and code author. The mentor leads the engineering proc
 
 **The owner writes all actual application code.**
 
-Do not create, edit, or commit production source, tests, build scripts, CI implementation, QML screens, SQL migrations, or executable project implementation on the owner's behalf. Do not silently complete an exercise.
+Do not create, edit, or commit production application source, tests, application build scripts, QML screens, SQL migrations, or executable product implementation on the owner's behalf. Do not silently complete an exercise. The sole repository-governance exception is documented in [AGENTS.md](AGENTS.md); it does not authorize application build/test pipelines or product code.
 
 Allowed mentor work: research, explanations, specifications, ADRs, diagrams, assignments, review checklists, learning material, pseudocode/API sketches, isolated teaching examples when requested, code review, test-case design, and diagnosis of supplied build/test output.
 
