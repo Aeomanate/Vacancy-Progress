@@ -111,50 +111,15 @@ At implementation start, record OS/architecture, Qt version and kit, compiler an
 
 Use Qt 6.12 LTS initially. Upgrade after checking support lifecycle, platform/compiler matrix, QML/Quick Controls changes, deployment/licensing implications, migration cost, and regression results. Avoid preview modules in critical workflows without an ADR and fallback.
 
-## 4. Architecture: explicit flow and narrow boundaries
+## 4. Architecture: use the canonical contract
 
-Use pragmatic Hexagonal/Clean Architecture dependency rules. The goal is clear ownership and testability, not maximum interfaces.
+[Architecture](docs/architecture/ARCHITECTURE.md) is the canonical owner of runtime flow, layer responsibilities, dependency direction, composition root, QML integration, persistence, asynchronous work, and platform/external adapters. Keep those implementation contracts there; do not maintain a parallel architecture description in this playbook.
 
-~~~text
-User interaction
-  -> QML View / Qt Quick Controls
-  -> C++ Presentation Model (QObject / QAbstractItemModel)
-  -> Application Facade / Use Case
-       -> Domain model and policies
-       -> Application-owned ports
-            -> Infrastructure adapters
-                 -> SQLite / HTTP / OS APIs
-~~~
-
-Read flows may use query-specific read models. Write flows pass through application operations that validate requests and invoke domain behavior.
-
-### Presentation
-- QML owns visual composition, layout, accessibility metadata, and transient view state.
-- C++ presentation models adapt application operations/results to QML.
-- Domain entities are not exposed as mutable QML state.
-- QML must not issue SQL, make persistence decisions, or implement business rules.
-- Avoid large JavaScript controllers.
-- Prefer typed QML module registration (qt_add_qml_module, QML_ELEMENT, explicit properties/signals) over opaque context-property injection.
-- Use QAbstractListModel/QAbstractItemModel for meaningful C++-backed collections and implement notifications correctly.
-- View models translate and coordinate; they do not become a second domain layer.
-
-### Application
-Owns use cases, workflow orchestration, input/output DTOs, and ports. It coordinates domain behavior and infrastructure abstractions, maps outcomes, and defines atomic operation requirements through persistence contracts. It must not know SQL schema, Qt SQL driver details, QML object names, or provider SDKs.
-
-Do not create an interface for every class. Add a port when it protects a meaningful boundary or enables a real alternative/test seam.
-
-### Domain
-Prefer plain C++26 value types and entities. No dependency on QObject, QML, QSqlDatabase, SQLite, HTTP, or AI SDKs. Domain owns invariants and business state transitions.
-
-### Infrastructure
-Owns SQL, SQLite schema/migrations, repositories, transaction implementation, HTTP clients, parsers, provider adapters, logging, backup, and OS integration. It implements application-owned ports and does not leak driver/native/provider types into domain contracts.
-
-### Composition root
-One explicit composition root constructs concrete adapters and connects them to application services and presentation models. Avoid service locators and global mutable singletons.
+The mentoring task is to make the owner explain each boundary, its failure behavior, and the evidence that proves it is useful. Challenge abstractions that do not protect a real replacement, test seam, or responsibility boundary.
 
 ## 5. Qt flow the owner must master
 
-Do not treat Qt as a bag of widgets. Understand its runtime and object model.
+The QML/C++ design contract lives in [Architecture](docs/architecture/ARCHITECTURE.md#5-qml-integration). This section is the learning checklist: the owner must be able to explain Qt's runtime and object model, not maintain a second set of architecture rules.
 
 - **QObject ownership:** parent-child ownership, destruction, guarded pointers, ownership transfer, and the distinction between QObject and value types. Every QObject has an obvious owner and lifetime. Use RAII for non-QObject resources.
 - **Signals/slots/event loop:** direct versus queued connections, thread affinity, reentrancy, connection lifetime, and destruction behavior. Do not build an untyped global event bus.
@@ -200,53 +165,28 @@ UX acceptance:
 
 ## 7. Platform abstraction and OS wrappers
 
-Use Qt cross-platform APIs first. Add native wrappers only when Qt lacks required behavior or native behavior materially improves the product.
+The implementation boundary and native-adapter rules are defined in [Architecture](docs/architecture/ARCHITECTURE.md#8-os-capability-adapters). Use this section to evaluate alternatives before proposing a platform-specific dependency.
 
-Potential capabilities: secure storage, share sheets, system file pickers, notifications, deep links, background execution, lifecycle hooks, and platform-specific file locations.
+- **Qt APIs only — default:** smallest maintenance surface; use while Qt provides the required behavior.
+- **Narrow native capability adapter — justified exception:** appropriate when a concrete Qt gap exists or native behavior materially improves the product. Candidate capabilities include secure storage, share sheets, notifications, deep links, background execution, and platform file locations.
+- **Conditional compilation throughout application logic — reject:** spreads platform knowledge and makes behavior harder to test.
+- **Separate native UI per OS — reject initially:** duplicates presentation and weakens the shared Qt learning goal.
 
-Rules:
-- define narrow application-facing ports for capabilities that genuinely vary;
-- keep Q_OS_* conditionals and native SDK headers inside platform adapter modules;
-- do not leak native types into domain/application contracts;
-- avoid one universal PlatformManager with unrelated methods;
-- use capability-oriented interfaces such as SecureStorage or ShareService;
-- provide explicit unsupported results and usable fallbacks;
-- test adapters independently and application behavior with fakes;
-- document lifecycle, permission, failure, and consent behavior.
-
-Qt API only is simplest and preferred where sufficient. A narrow native adapter is recommended for a proven gap. Conditional compilation throughout the application is rejected because it spreads platform knowledge. Separate native UIs are rejected unless a future requirement proves shared QML inadequate.
+Before adding an adapter, demonstrate the missing Qt capability, its lifecycle/permission/failure behavior, and the fallback for unsupported platforms.
 
 ## 8. Database and persistence leadership
 
-SQLite is the initial embedded database, not a reason to put SQL throughout the app.
+The canonical persistence contract is in [Architecture](docs/architecture/ARCHITECTURE.md#6-persistence-and-transactions); evidence-producing tests are defined in [Quality and testing](docs/engineering/QUALITY_AND_TESTING.md#3-sqlite-checks). This section owns the learning agenda and technology trade-offs, not a second copy of schema or transaction rules.
 
-### Schema and integrity
-- Normalize core identity/relationship data; denormalize only for measured read-model needs.
-- Use primary keys, foreign keys, UNIQUE/CHECK/NOT NULL constraints for real invariants.
-- Enable and verify foreign-key enforcement on every connection.
-- Use parameterized statements exclusively.
-- Add indexes based on query patterns and query plans.
-- Store timestamps consistently (UTC instant plus explicit display/time-zone policy).
-- Decide archive/delete semantics before cascading deletes.
-- Keep vacancy snapshots, meeting commentary, structured facts, and provenance distinct.
-- Version all migrations. Never rewrite a migration already shipped; add a forward migration.
-- Keep network/AI operations outside database transactions.
-- Make multi-record writes atomic; report success only after commit.
-
-### Transactions and connection lifecycle
-The persistence adapter owns SQLite connections and transactions. Application code requests an atomic operation through a port. Do not expose QSqlDatabase to domain or QML.
-
-Understand SQLite single-writer behavior, busy handling, journal modes, checkpoints, and backup. Do not select WAL without measuring and documenting concurrency, checkpointing, backup, and mobile file implications.
-
-QSqlDatabase is thread-affine. Use a clear connection-per-thread ownership model if database work leaves the GUI thread. Never pass a live connection across threads.
+The owner must understand normalization, constraints, query plans, transaction semantics, rollback, SQLite's single-writer behavior, journal modes, checkpoints, connection/thread affinity, and backup/restore. Validate decisions with a small prototype and failure injection before committing to an implementation.
 
 ### Alternatives
-- **Qt SQL — initial recommendation:** integrates with Qt and teaches its SQL module; requires discipline around connection names/lifetime/thread affinity and can be verbose.
-- **SQLite C API/thin wrapper:** direct control; requires more manual resource/error handling.
+- **Qt SQL — initial candidate:** integrates with Qt and teaches its SQL module; requires discipline around connection names, lifetime, thread affinity, and can be verbose.
+- **SQLite C API/thin wrapper:** direct control; requires more manual resource and error handling.
 - **ORM:** can reduce mapping but may hide SQL and migrations; defer until query/schema needs are understood.
 - **Server database:** out of initial scope; adds deployment, network, auth, sync, and conflict complexity.
 
-Choose after a small measured prototype and ADR.
+Choose after a measured prototype and an ADR.
 
 ## 9. Quality metrics and release gates
 
