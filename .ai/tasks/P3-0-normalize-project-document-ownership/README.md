@@ -1,0 +1,61 @@
+# Normalize project documentation ownership
+
+## Review finding
+
+The full Harness integration review surfaced repeated authoritative prose across the project documentation. The largest meaningful clusters duplicate architecture flow and layer responsibilities between `QtMentoring.md` and `docs/architecture/ARCHITECTURE.md`. Other repeated phrases cover question states, C++26/Qt baseline summaries, owner-authorship rules, and standard ADR metadata.
+
+This is a non-blocking documentation-maintenance task discovered during PR #2 review; it is not part of the Harness integration implementation.
+
+## Severity
+
+- [x] Substantial
+- [ ] Additive
+- [ ] Fixes
+
+The work changes the canonical ownership and placement of existing project guidance, not merely its wording.
+
+## Priority
+
+P3 — The current instructions are usable and the integration PR passes. Normalize the documents before the architecture material grows further.
+
+## Context and constraints
+
+- Keep `QtMentoring.md` as the mentor playbook and project-wide engineering guidance.
+- Keep `docs/architecture/ARCHITECTURE.md` as the canonical architecture explanation.
+- Keep product behavior in `docs/product/PRODUCT_REQUIREMENTS.md`, conceptual entities in `docs/architecture/DOMAIN_MODEL.md`, and accepted decisions in `docs/decisions/`.
+- Preserve unique mentoring, learning, quality-gate and rationale content.
+- Do not change accepted product or architecture decisions as part of deduplication.
+- Prefer links to canonical owners over paraphrased copies.
+- Retain short summaries at entry points only when they materially help navigation or enforcement.
+
+## Acceptance criteria
+
+- [ ] Every meaningful repeated cluster has an explicit keep, consolidate, or remove disposition.
+- [ ] Architecture flow and layer-responsibility details have one canonical owner.
+- [ ] Owner-authorship and technology-baseline rules have clear canonical owners; entry points link rather than re-explain them where possible.
+- [ ] Product requirements, domain model, ADRs and learning material retain their distinct purposes.
+- [ ] No accepted requirement or rationale is lost during consolidation.
+- [ ] Markdown links and repository-wide repetition checks pass after the changes.
+
+## Ordered subtasks
+
+- [ ] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
+- [ ] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
+- [ ] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
+- [ ] Normalize shared policy references | Link authorship and technology-baseline rules to their canonical owners.
+- [ ] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
+
+## Repetition review evidence
+
+Source: PR #2 full-validation artifact `target-repetition-report.md` (full repository; 18 Markdown files, 21 total files).
+
+- Architecture-flow and layer-boundary clusters: QtMentoring vs architecture document; consolidate.
+- Question-state terminology: product requirement vs domain model; retain because one defines behavior and the other models it.
+- Owner-authorship wording: retain the mandatory boundary at agent entry points; reduce unnecessary repetitions in README/learning summaries where safe.
+- C++26/Qt baseline references: retain concise summaries in README/ADR/mentor playbook when they serve different audiences; avoid duplicating detailed compatibility policy.
+- ADR status metadata and short technical terms: retain; repetition is structural or too small to justify edits.
+- Other top-30 clusters: inspect individually before editing; repetition output is evidence, not an automatic deletion list.
+
+## Pull-request allocation
+
+- Backlog only. Do not expand PR #2 implementation scope or create a PR solely for this task.
