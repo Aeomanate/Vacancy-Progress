@@ -91,8 +91,8 @@ Source: PR #2 full-validation artifact `target-repetition-report.md` (full repos
 - PR #2 merged into `dev` with merge commit `edb2ead7893e396bf63f7e9ad8d36c785ae99c4c`. Its feature branch was automatically deleted; GitHub retargeted PR #3 to `dev`. Run the full gate on PR #3's current head/base, then merge it into `dev`. Stable `main` promotion is a separate PR from `dev` to `main`.
 
 
-The review-preparation full gate [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458) passed on the exact review-preparation head: 23 authored commits accepted (including one uniquely repaired late task reference), 10 workflow definitions, 13 Harness checks with 0 skipped/failed, and a target inventory of 23 files / 20 Markdown files with no identical content. The target-only Markdown link check scanned 20 files and 41 local targets with 0 missing or undefined links. This gate predates the final review-report commit below; the PR Handoff links the newest exact-head gate.
+Historical validation [51615255458](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51615255458) passed on the review-preparation revision. It is superseded by the staged-base validation recorded in the Staged integration update in the review artefact; do not use it as evidence for the current PR head.
 
 ## Review handoff
 
-PR #3 remains ready for review and is stacked on PR #2. Use the newest successful synchronize run linked in the PR Handoff for current-head validation. Merge PR #2 first; then retarget PR #3 to `main` and rerun the full gate before merge.
+PR #3 is ready for review and targets `dev`. Merge it into `dev` only after the current exact-head full gate passes. Then open a separate `dev` → `main` promotion PR; do not merge feature work directly into `main`.
