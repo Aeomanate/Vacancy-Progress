@@ -2,7 +2,7 @@ name: Repository CI
 
 on:
   push:
-    branches-ignore: [main]
+    branches: ['P[0-4]-*']
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
 
