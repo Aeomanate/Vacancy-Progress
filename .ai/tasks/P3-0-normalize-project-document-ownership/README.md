@@ -44,6 +44,7 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 ## Ordered subtasks
 
 - [ ] Repair backlog task metadata | Preserve the review-discovered request in the required original-request section.
+- [ ] Capture repetition review backlog | Record the top-cluster inventory findings as a separate documentation cleanup task.
 - [ ] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
 - [ ] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
 - [ ] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
