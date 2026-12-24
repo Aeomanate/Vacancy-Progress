@@ -121,12 +121,12 @@ The mentoring task is to make the owner explain each boundary, its failure behav
 
 The QML/C++ design contract lives in [Architecture](docs/architecture/ARCHITECTURE.md#5-qml-integration). This section is the learning checklist: the owner must be able to explain Qt's runtime and object model, not maintain a second set of architecture rules.
 
-- **QObject ownership:** parent-child ownership, destruction, guarded pointers, ownership transfer, and the distinction between QObject and value types. Every QObject has an obvious owner and lifetime. Use RAII for non-QObject resources.
-- **Signals/slots/event loop:** direct versus queued connections, thread affinity, reentrancy, connection lifetime, and destruction behavior. Do not build an untyped global event bus.
-- **QML/C++ type system:** Q_PROPERTY, NOTIFY, invokable methods, registered QML types, QML modules, property binding, binding loops, and model roles. Prefer typed APIs.
-- **Model/view:** begin/end insert/remove/move/reset notifications, role names, persistent indexes, proxy models, sorting/filtering, and stable identity. Never mutate backing data without the proper notification.
-- **Async/threading:** GUI responsiveness, QObject thread affinity, queued delivery, worker lifetime, cancellation, completion, and shutdown. QSqlDatabase connections are thread-affine; never share a connection across threads.
-- **Qt build pipeline:** CMake targets, AUTOMOC/AUTORCC/AUTOUIC where relevant, QML resource/module generation, plugin deployment, and how Qt Creator kits map to toolchains.
+- **QObject ownership:** explain parent-child ownership, destruction, guarded pointers, ownership transfer, and the distinction between QObject and value types.
+- **Signals/slots/event loop:** explain direct versus queued connections, thread affinity, reentrancy, connection lifetime, and destruction behavior.
+- **QML/C++ type system:** explain Q_PROPERTY, NOTIFY, invokable methods, registered QML types, QML modules, property binding, binding loops, and model roles.
+- **Model/view:** explain begin/end insert/remove/move/reset notifications, role names, persistent indexes, proxy models, sorting/filtering, and stable identity.
+- **Async/threading:** explain GUI responsiveness, QObject thread affinity, queued delivery, worker lifetime, cancellation, completion, and shutdown.
+- **Qt build pipeline:** explain CMake targets, AUTOMOC/AUTORCC/AUTOUIC where relevant, QML resource/module generation, plugin deployment, and how Qt Creator kits map to toolchains.
 
 Do not introduce threads just because an operation is asynchronous. Use Qt asynchronous APIs for network work; use worker objects or Qt Concurrent for CPU-bound work when justified. Define cancellation and lifetime.
 
