@@ -76,8 +76,8 @@ Source: PR #2 full-validation artifact `target-repetition-report.md` (full repos
 - PR #2 must merge first; PR #3 remains draft until Harness CI is available from the default branch.
 
 
-Exact-head draft validation passed on PR head a387e5b66dd9512f1718719ea264d81313a3982c ([run 51610523058](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51610523058)). Local checks on its generated work-context package found 0 missing links and no identical files; the detailed evidence and intentional repetition dispositions are in the [review artefact](artefacts/documentation-ownership-review.md). Full target repetition inventory is deferred by draft policy until ready-for-review.
+The draft fast gate and full ready gate passed. Final run [51611425136](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51611425136) validated 19 authored commits, 10 workflow definitions, 13 Harness checks (0 skipped/failed), and the full target repetition inventory. The exact work-context link check found 0 missing/undefined links. Detailed evidence and intentional repetition dispositions are in the [review artefact](artefacts/documentation-ownership-review.md).
 
 ## Review handoff
 
-PR #3 is ready for review. This follow-up commit synchronizes the ready PR head so the full Harness validation gate runs against the exact review revision.
+PR #3 is ready for review. Full Harness validation passed on the ready PR head: [run 51611425136](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51611425136).
