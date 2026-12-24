@@ -4,7 +4,7 @@ This file owns the target repository's mandatory reading order. Harness owns sha
 
 ## Mandatory reading order
 
-1. [Harness repository index](.harness/INDEX.md) — load the complete shared instruction set in its listed order: Harness overview/instructions, every shared standard, every shared workflow, then the active task. Do not skip shared files based on perceived relevance.
+1. [Harness repository index](.harness/INDEX.md) — complete its mandatory reading sequence before continuing.
 2. [Agent entry point](AGENTS.md) — target-specific authority and authorship boundary.
 3. [Qt mentoring playbook](QtMentoring.md) — project mission, technology choices, architecture, quality gates and mentor/owner responsibilities.
 4. [Product requirements](docs/product/PRODUCT_REQUIREMENTS.md).
