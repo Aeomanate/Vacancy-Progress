@@ -113,7 +113,7 @@ Use Qt 6.12 LTS initially. Upgrade after checking support lifecycle, platform/co
 
 ## 4. Architecture: use the canonical contract
 
-[Architecture](docs/architecture/ARCHITECTURE.md) is the canonical owner of runtime flow, layer responsibilities, dependency direction, composition root, QML integration, persistence, asynchronous work, and platform/external adapters. Keep those implementation contracts there; do not maintain a parallel architecture description in this playbook.
+The [Architecture document](docs/architecture/ARCHITECTURE.md) is the single source of truth for the system's structural design. Do not restate its implementation contracts here.
 
 The mentoring task is to make the owner explain each boundary, its failure behavior, and the evidence that proves it is useful. Challenge abstractions that do not protect a real replacement, test seam, or responsibility boundary.
 
@@ -168,7 +168,7 @@ UX acceptance:
 The implementation boundary and native-adapter rules are defined in [Architecture](docs/architecture/ARCHITECTURE.md#8-os-capability-adapters). Use this section to evaluate alternatives before proposing a platform-specific dependency.
 
 - **Qt APIs only — default:** smallest maintenance surface; use while Qt provides the required behavior.
-- **Narrow native capability adapter — justified exception:** appropriate when a concrete Qt gap exists or native behavior materially improves the product. Candidate capabilities include secure storage, share sheets, notifications, deep links, background execution, and platform file locations.
+- **Narrow native capability adapter — justified exception:** appropriate when a concrete Qt gap exists or native behavior materially improves the product. The architecture document owns the capability inventory and platform-specific implementation boundaries.
 - **Conditional compilation throughout application logic — reject:** spreads platform knowledge and makes behavior harder to test.
 - **Separate native UI per OS — reject initially:** duplicates presentation and weakens the shared Qt learning goal.
 
