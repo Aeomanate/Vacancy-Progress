@@ -32,11 +32,12 @@ P2 — corrects redundant validation on the protected integration branch and rep
 
 ## Subtasks
 
-- [ ] Capture user request: Record this request, scope, constraints and ordered plan before implementation.
-- [ ] Restrict push validation: Run push checks only on short-lived task branches; exclude `main` and `dev`.
-- [ ] Repair archived task link: Point the governance exception to the canonical archived P1 task.
-- [ ] Verify and review: Validate workflow definitions, exact PR candidate, task mapping, links and complete diff; resolve findings before marking ready.
-- [x] Record PR allocation: Link the active dev PR from its owning task record.
+- [x] Capture user request | Record this request, scope, constraints and ordered plan before implementation.
+- [x] Restrict push validation | Run push checks only on short-lived task branches; exclude `main` and `dev`.
+- [x] Repair archived task link | Point the governance exception to the canonical archived P1 task.
+- [ ] Verify and review | Validate workflow definitions, exact PR candidate, task mapping, links and complete diff; resolve findings before marking ready.
+- [x] Record PR allocation | Link the active dev PR from its owning task record.
+- [x] Repair task record format | Use the canonical Harness task checklist syntax and preserve exact commit labels.
 
 ## Historical commit mappings
 
