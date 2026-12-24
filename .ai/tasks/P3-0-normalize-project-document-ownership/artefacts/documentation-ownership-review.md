@@ -59,18 +59,18 @@
 
 ## Exact-head draft validation
 
-- PR head: a387e5b66dd9512f1718719ea264d81313a3982c.
-- Tested target merge candidate: 200253e84fd8546bcebd0341052b6d489136726b.
-- Run: [51610523058](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51610523058) — successful draft fast gate.
+- PR head: dbed24af4fcaac42934ea5db702b39a5aff09139.
+- Tested target merge candidate: 6b9d4bb9a283dc78d148da6afce447eef7b82ade.
+- Run: [51610906079](https://github.com/Aeomanate/Vacancy-Progress/actions/runs/51610906079) — successful draft fast gate.
 - Harness workflow and submodule pin match at 435edc8a064b09ab10b68047cf271f98327246ee.
-- Commit validation: 15 authored commits accepted, no unresolved task mappings.
+- Commit validation: 17 authored commits accepted, no unresolved task mappings.
 - Workflow validation: 10 definitions passed; Harness baseline adapter: 13 executed, 0 skipped, 0 failed.
 - Full target repetition inventory was skipped by draft policy; changed-file repetition review passed.
 - Work-context package generation, evidence preservation, target isolation and optional target checks passed. No target build/test commands are configured.
 
 ## Local documentation validation on the exact work-context package
 
-- Markdown link check: 79 Markdown files, 149 local targets, 173 external targets skipped, 0 missing, 0 undefined.
+- Markdown link check: 79 Markdown files, 150 local targets, 175 external targets skipped, 0 missing, 0 undefined.
 - Target-only repetition inventory: 23 files, 20 Markdown files; no identical file contents. The top 30 clusters were reviewed; remaining matches are intentional summaries, distinct learning/behavior contexts, or historical audit evidence.
 - The local repetition scan excluded the Harness submodule and scanned the extracted exact work-context filesystem because the ZIP does not contain a Git checkout.
 - PR body checker: passed (Problem/Impact sections, section order, severity table and list nesting).
