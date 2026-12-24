@@ -43,6 +43,6 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Compose target instructions | Add INDEX.md and reduce AGENTS.md to a delegating entry point.
 - [x] Establish task conventions | Add task/workflow structure without duplicating Harness policy.
 - [x] Add target CI caller | Configure PR lifecycle and short-lived branch fast checks.
-- [ ] Add merge cleanup caller | Delegate closed-PR branch cleanup and protect main.
+- [x] Add merge cleanup caller | Delegate closed-PR branch cleanup and protect main.
 - [ ] Validate integration package | Run shared checks and verify the generated work context.
 - [ ] Prepare review handoff | Open focused PR with exact scope and evidence.
