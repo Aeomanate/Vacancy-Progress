@@ -38,7 +38,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Shared policy/procedures are referenced from Harness, not duplicated in target docs.
 - [x] Target-specific task, workflow and CI overlay conventions are established.
 - [x] One CI caller uses the same pinned Harness revision, validates working branches and PR lifecycle, and avoids duplicate/post-merge validation.
-- [x] A separate merge-deleter caller protects `main`.
+- [x] A separate merge-deleter caller protects both `main` and `dev`.
 - [x] CI and integration validation evidence is recorded; no unrun check is reported as passing.
 - [x] PR description preserves the original task and reports owner-only settings that still require action.
 - [x] PR review findings are corrected and the final ready gate passes.
@@ -52,6 +52,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Establish task conventions | Add task/workflow structure without duplicating Harness policy.
 - [x] Add target CI caller | Configure PR lifecycle and short-lived branch fast checks.
 - [x] Add merge cleanup caller | Delegate closed-PR branch cleanup and protect main.
+- [x] Protect dev from cleanup | Include `dev` in the merge-deleter protected branches.
 - [x] Validate integration package | Run shared checks and verify the generated work context.
 - [x] Prepare review handoff | Open focused PR with exact scope and evidence.
 - [x] Correct severity classification | Classify the instruction-authority boundary change as substantial.
@@ -70,4 +71,4 @@ P1 — Harness is the shared operating contract for future repository work; inte
 
 ## Out-of-scope follow-up
 
-- [Normalize project documentation ownership](../P3-0-normalize-project-document-ownership/README.md) — backlog only; no implementation is included in this PR.
+- [Normalize project documentation ownership](../archive/normalize-project-document-ownership/README.md) — completed in PR #3 and archived after merge.

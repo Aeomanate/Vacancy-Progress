@@ -62,14 +62,14 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
 - [x] Normalize shared policy references | Link authorship and technology-baseline rules to their canonical owners.
 - [x] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
-- [ ] Archive completed task after PR merge | Move the finished record into the task archive once its PR is merged.
+- [x] Archive completed task after PR merge | Move the finished record into the task archive once its PR is merged.
 - [x] Create separate stacked PR | Keep documentation cleanup independent from the Harness integration PR.
 - [x] Review PR #2 at its current head | Recheck changed-file ownership, task mapping, workflow lifecycle, and exact-head evidence.
 - [x] Review PR #3 at its current head | Recheck every changed file, task status, canonical links, and latest validation.
 - [x] Correct stale PR #3 handoff status | Remove the obsolete draft prerequisite and align task status with the actual ready PR.
 - [x] Record final review dispositions | Preserve findings, risks, and evidence in the review artefact.
 - [x] Revalidate the corrected ready PR | Inspect the complete new diff and confirm the full gate passes.
-- [ ] Update merge handoff after staged-flow decision | Reconcile PR #3's dependency, target branch and merge authorization.
+- [x] Update merge handoff after staged-flow decision | Reconcile PR #3's dependency, target branch and merge authorization.
 
 ## Repetition review evidence
 
