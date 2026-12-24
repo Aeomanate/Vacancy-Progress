@@ -36,8 +36,8 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 
 ## Acceptance criteria
 
-- [ ] Every meaningful repeated cluster has an explicit keep, consolidate, or remove disposition.
-- [ ] Architecture flow and layer-responsibility details have one canonical owner.
+- [x] Every meaningful repeated cluster has an explicit keep, consolidate, or remove disposition.
+- [x] Architecture flow and layer-responsibility details have one canonical owner.
 - [x] Owner-authorship and technology-baseline rules have clear canonical owners; entry points link rather than re-explain them where possible.
 - [x] Product requirements, domain model, ADRs and learning material retain their distinct purposes.
 - [x] No accepted requirement or rationale is lost during consolidation.
@@ -48,9 +48,9 @@ P3 — The current instructions are usable and the integration PR passes. Normal
 - [x] Capture continuation request | Record the user's continuation and the agreed focused documentation scope.
 - [x] Repair backlog task metadata | Preserve the review-discovered request in the required original-request section.
 - [x] Capture repetition review backlog | Record the top-cluster inventory findings as a separate documentation cleanup task.
-- [ ] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
-- [ ] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
-- [ ] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
+- [x] Map top repetition clusters | Identify source files, canonical owners and whether each repetition is meaningful.
+- [x] Preserve intentional summaries | Retain short entry-point and cross-domain statements with a clear purpose.
+- [x] Consolidate architecture guidance | Make the architecture document canonical and remove redundant detailed copies from the mentor playbook.
 - [x] Normalize shared policy references | Link authorship and technology-baseline rules to their canonical owners.
 - [ ] Validate documentation | Re-run link and repetition checks and inspect the revised reading flow.
 
