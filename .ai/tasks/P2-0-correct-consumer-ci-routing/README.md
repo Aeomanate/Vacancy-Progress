@@ -15,7 +15,7 @@ P2 — corrects redundant validation on the protected integration branch and rep
 ## Context and constraints
 
 - Work from `dev`; the repository uses `main <- dev <- feature/*`.
-- The Harness integration contract says push validation belongs on short-lived feature branches, not protected long-lived branches after their PR merge gate.
+- The Harness integration contract confines push checks to feature work; protected branches are validated through PR gates.
 - The current consumer CI caller ignores only `main`, so pushes to `dev` trigger redundant post-merge validation.
 - The root `AGENTS.md` governance exception points to the pre-archive P1 task path. The canonical task now lives under `.ai/tasks/archive/integrate-shared-harness/`.
 - Preserve the pull-request lifecycle triggers and the pinned Harness workflow SHA.
@@ -24,7 +24,7 @@ P2 — corrects redundant validation on the protected integration branch and rep
 
 ## Acceptance criteria
 
-- Push-triggered consumer CI runs only on short-lived task branches matching the repository's `P<priority>-...` branch convention.
+- Push-triggered consumer CI matches the repository's `P<priority>-...` branch convention.
 - Pull-request validation continues on opened, synchronize, reopened and ready-for-review events.
 - Root `AGENTS.md` links to the archived Harness integration task.
 - Harness workflow pin, permissions, concurrency and closed-PR cleanup behavior remain unchanged.
@@ -33,9 +33,9 @@ P2 — corrects redundant validation on the protected integration branch and rep
 ## Subtasks
 
 - [x] Capture user request | Record this request, scope, constraints and ordered plan before implementation.
-- [x] Restrict push validation | Run push checks only on short-lived task branches; exclude `main` and `dev`.
+- [x] Restrict push validation | Restrict push checks to task-prefixed branches; exclude `main` and `dev`.
 - [x] Repair archived task link | Point the governance exception to the canonical archived P1 task.
-- [ ] Verify and review | Validate workflow definitions, exact PR candidate, task mapping, links and complete diff; resolve findings before marking ready.
+- [x] Verify and review | Validate workflow definitions, exact PR candidate, task mapping, links and complete diff; resolve findings before marking ready.
 - [x] Record PR allocation | Link the active dev PR from its owning task record.
 - [x] Repair task record format | Use the canonical Harness task checklist syntax and preserve exact commit labels.
 
