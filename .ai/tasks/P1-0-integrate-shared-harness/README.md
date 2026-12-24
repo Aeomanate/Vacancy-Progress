@@ -4,6 +4,12 @@
 
 > Integrate harness here
 
+## Additional user request — staged integration flow
+
+> Continue merging. Why didn't you use dev already?
+
+The user directs this repository to use the staged `main <- dev <- feature/*` model rather than the trunk-based default previously recorded. Future feature branches target `dev`; `main` receives reviewed promotion PRs from `dev`. This supersedes the earlier trunk-based choice. Use merge commits for feature-to-dev, dev-to-main promotion, and main-to-dev synchronization so branch ancestry remains explicit. Do not change application authorship boundaries or introduce product CI.
+
 ## Severity
 
 - [x] Substantial
@@ -16,7 +22,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 
 ## Context and constraints
 
-- Preserve the approved trunk-based workflow: `main` plus short-lived PR branches.
+- Use the user-approved staged integration model: `main <- dev <- feature/*`; feature PRs target `dev`, and a separate promotion PR moves reviewed `dev` to `main. The previous trunk-based choice is superseded by the user's explicit direction recorded below.
 - Keep the repository owner's application-code authorship rule intact. Harness integration may add only repository governance, documentation, submodule and CI integration files explicitly authorized by the user.
 - Pin a stable Harness release; keep the submodule gitlink and reusable workflow ref on the same exact release commit.
 - Preserve `QtMentoring.md` and existing product/architecture documentation as consumer-owned authority.
@@ -36,6 +42,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] CI and integration validation evidence is recorded; no unrun check is reported as passing.
 - [x] PR description preserves the original task and reports owner-only settings that still require action.
 - [x] PR review findings are corrected and the final ready gate passes.
+- [ ] Staged branch model is established | `dev` is created from the current `main`, feature PRs target `dev`, and promotion to `main` is a separate reviewed PR.
 
 ## Ordered subtasks
 
@@ -50,6 +57,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Correct severity classification | Classify the instruction-authority boundary change as substantial.
 - [x] Review integration PR | Inspect every changed file and resolve actionable in-scope findings.
 - [x] Complete ready gate | Record current evidence, run full validation and prepare review handoff.
+- [ ] Establish staged integration branch | Create `dev` from `main`, route feature PRs to `dev`, and document promotion/synchronization.
 
 ## Historical commit mappings
 
