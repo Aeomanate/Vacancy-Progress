@@ -6,8 +6,8 @@
 
 ## Severity
 
-- [ ] Substantial
-- [x] Additive
+- [x] Substantial
+- [ ] Additive
 - [ ] Fixes
 
 ## Priority
@@ -46,6 +46,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Add merge cleanup caller | Delegate closed-PR branch cleanup and protect main.
 - [x] Validate integration package | Run shared checks and verify the generated work context.
 - [x] Prepare review handoff | Open focused PR with exact scope and evidence.
+- [x] Correct severity classification | Classify the instruction-authority boundary change as substantial.
 
 
 ## Historical commit mappings
