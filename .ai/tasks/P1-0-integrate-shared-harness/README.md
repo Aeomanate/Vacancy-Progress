@@ -35,6 +35,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] A separate merge-deleter caller protects `main`.
 - [x] CI and integration validation evidence is recorded; no unrun check is reported as passing.
 - [x] PR description preserves the original task and reports owner-only settings that still require action.
+- [ ] PR review findings are corrected and the final ready gate passes.
 
 ## Ordered subtasks
 
@@ -47,7 +48,7 @@ P1 — Harness is the shared operating contract for future repository work; inte
 - [x] Validate integration package | Run shared checks and verify the generated work context.
 - [x] Prepare review handoff | Open focused PR with exact scope and evidence.
 - [x] Correct severity classification | Classify the instruction-authority boundary change as substantial.
-- [ ] Review integration PR | Inspect every changed file and resolve actionable in-scope findings.
+- [x] Review integration PR | Inspect every changed file and resolve actionable in-scope findings.
 - [ ] Complete ready gate | Record current evidence, run full validation and prepare review handoff.
 
 ## Historical commit mappings
